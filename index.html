@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="乳腺肿瘤 AI MDT 的真实提效实例、Evidence 展示方案与中国大陆院内版权边界调研。">
+<title>AI MDT · 提效与循证展示调研</title>
+<style>
+:root {
+  --paper:#f7f8f5; --white:#fff; --ink:#1d302c; --muted:#596d63;
+  --green:#166451; --green2:#dcece4; --line:#dfe5df; --soft:#eef3ee;
+  --amber:#94612f; --ambersoft:#fbf2e6; --radius:14px; --rail:224px;
+  --font:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --motion-fast:180ms; --motion-layout:240ms; --ease:ease-in-out;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:32px; scrollbar-gutter:stable both-edges; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.85 var(--font); -webkit-font-smoothing:antialiased; }
+button,input,select { font:inherit; color:inherit; }
+button,summary { cursor:pointer; }
+button { transition:color var(--motion-fast) var(--ease),border-color var(--motion-fast) var(--ease); }
+button:disabled { cursor:default; opacity:.45; }
+a { color:var(--green); text-underline-offset:4px; }
+a:hover { color:var(--green); }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #65a38d; outline-offset:4px; }
+svg { display:block; flex-shrink:0; }
+p { margin:0 0 var(--space-4); }
+h1,h2,h3 { text-wrap:balance; }
+h1 { font-size:clamp(34px,3.4vw,48px); line-height:1.35; font-weight:700; letter-spacing:-1.2px; margin:0 0 var(--space-5); }
+h1 em { color:var(--green); font-style:normal; }
+h2 { font-size:28px; line-height:1.45; letter-spacing:-.6px; margin:0 0 var(--space-3); }
+h3 { font-size:19px; line-height:1.6; letter-spacing:-.2px; margin:0 0 var(--space-3); }
+[hidden] { display:none!important; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.skip { position:fixed; left:240px; top:-64px; background:var(--green); color:white; padding:10px 20px; z-index:100; }
+.skip:focus { top:12px; }
+.rail { position:fixed; inset:0 auto 0 0; width:var(--rail); padding:var(--space-6) 20px; border-right:1px solid var(--line); background:#f1f4ef; display:flex; flex-direction:column; z-index:20; }
+.brand { display:flex; gap:12px; align-items:center; margin-bottom:var(--space-7); }
+.brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:9px; background:var(--green); color:white; font-size:13px; font-weight:750; letter-spacing:-.5px; flex-shrink:0; }
+.brand strong { font-size:14px; line-height:1.5; }
+nav { display:grid; gap:6px; }
+nav a { display:flex; gap:12px; align-items:center; padding:11px 12px; min-height:46px; border-radius:7px; color:var(--muted); font-size:13px; text-decoration:none; }
+nav a span { color:#7b8e81; font-size:11px; font-variant-numeric:tabular-nums; }
+nav a.active { color:var(--green); background:#e2ebe3; font-weight:650; }
+.rail-bottom { margin-top:auto; border-top:1px solid var(--line); padding-top:20px; font-size:12px; color:var(--muted); }
+.rail-bottom p { margin:0 0 6px; }
+.rail-bottom a { text-decoration:none; }
+.mobile-bar { display:none; }
+main { margin-left:var(--rail); padding:var(--space-6) clamp(28px,4vw,64px) var(--space-7); max-width:1504px; }
+.topline { display:flex; align-items:center; justify-content:space-between; gap:20px; font-size:12px; color:var(--muted); margin-bottom:var(--space-6); }
+.topline span { letter-spacing:.1px; }
+.outline-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:transparent; border:1px solid var(--line); border-radius:7px; padding:8px 12px; font-size:12px; min-height:40px; white-space:nowrap; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) 244px; gap:var(--space-7); align-items:start; }
+.kicker { color:var(--green); font-size:13px; font-weight:600; margin-bottom:var(--space-4); }
+.hero-desc { color:var(--muted); font-size:15px; line-height:1.95; max-width:660px; margin:0; }
+.hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:20px; margin-top:var(--space-5); }
+.primary-link { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:10px 17px; min-height:44px; border-radius:7px; background:var(--green); color:white; font-size:13px; font-weight:600; text-decoration:none; }
+.primary-link:hover { color:white; }
+.text-link { color:var(--green); font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:7px; min-height:40px; }
+.hero-aside { background:#e9efe6; border-radius:var(--radius); padding:var(--space-5); }
+.eyebrow { font-size:12px; font-weight:500; color:var(--muted); line-height:1.7; }
+.hero-time { font-size:41px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1.3; letter-spacing:-1.6px; margin:14px 0 10px; }
+.hero-time small { display:block; font-size:12px; font-weight:400; letter-spacing:0; margin-top:7px; }
+.hero-aside p { font-size:13px; color:var(--muted); margin:0; line-height:1.8; }
+.overview-note { display:flex; align-items:start; gap:12px; }
+.overview-note strong { flex-shrink:0; }
+.callout { border-left:2px solid #8aa994; background:#edf2eb; padding:16px 20px; margin-top:var(--space-5); color:#496052; font-size:13px; line-height:1.9; }
+.callout.amber { background:var(--ambersoft); border-left-color:#c9a87b; color:#795b3c; }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:var(--space-6); padding:var(--space-5) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.metric { padding:0 var(--space-5); min-width:0; }
+.metric:first-child { padding-left:0; }
+.metric:last-child { padding-right:0; }
+.metric+.metric { border-left:1px solid var(--line); }
+.metric .eyebrow { font-size:12px; }
+.metric-value { font-size:31px; line-height:1.5; letter-spacing:-.7px; font-weight:650; color:var(--green); margin:5px 0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.metric-value.neutral { font-size:25px; color:var(--amber); }
+.metric p { font-size:12px; color:var(--muted); margin:0; }
+.metric a { margin-left:4px; }
+.section { padding-top:var(--space-8); scroll-margin-top:24px; }
+.section-head { display:flex; align-items:end; justify-content:space-between; gap:var(--space-5); margin-bottom:var(--space-5); }
+.section-no { font-size:12px; color:var(--green); font-variant-numeric:tabular-nums; margin-bottom:8px; }
+.section-intro { max-width:740px; color:var(--muted); font-size:14px; margin:0; line-height:1.9; }
+.filter,.segmented { display:inline-flex; gap:3px; padding:3px; border:1px solid var(--line); border-radius:8px; background:#eef2ec; flex-shrink:0; }
+.filter button,.segmented button { border:0; border-radius:5px; background:transparent; color:var(--muted); padding:7px 11px; min-height:36px; font-size:12px; white-space:nowrap; }
+.filter button[aria-pressed=true],.segmented button[aria-pressed=true] { background:white; color:var(--green); font-weight:650; }
+.case-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.case { display:flex; flex-direction:column; min-width:0; padding:var(--space-5); border:1px solid var(--line); border-radius:var(--radius); background:white; }
+.case-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:var(--space-4); }
+.badge { display:inline-block; padding:2px 8px; border-radius:4px; background:var(--soft); color:var(--green); font-size:11px; font-weight:550; line-height:1.8; }
+.badge.amber { background:var(--ambersoft); color:var(--amber); }
+.badge.gray { background:#f0f1ed; color:#5e6d60; }
+.year { color:var(--muted); font-size:12px; }
+.case h3 { margin-bottom:7px; }
+.case-sub { font-size:13px; color:var(--muted); margin-bottom:var(--space-4); }
+.study-chart { display:grid; gap:12px; padding:12px 0 4px; }
+.bar-row { display:grid; grid-template-columns:56px minmax(0,1fr) 86px; gap:12px; align-items:center; font-size:12px; color:var(--muted); }
+.bar-track { height:8px; border-radius:4px; background:#f0f3ed; overflow:hidden; }
+.bar { height:100%; border-radius:4px; background:#bed2c5; }
+.bar.good { background:var(--green); }
+.bar.warn { background:#bd946d; }
+.bar-row strong { text-align:right; color:var(--ink); font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.case-result { color:#42594e; font-size:13px; margin:14px 0 20px; }
+.case-copy { border-top:1px solid var(--line); padding-top:var(--space-4); margin-top:auto; color:var(--muted); font-size:14px; }
+details { margin-top:var(--space-4); border-top:1px solid var(--line); }
+summary { min-height:44px; color:var(--green); font-size:14px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:8px 0; }
+summary::-webkit-details-marker { display:none; }
+summary:after { content:"+"; font-size:20px; line-height:1; font-weight:400; flex-shrink:0; }
+details[open]>summary:after { content:"−"; }
+details>p,details>div { color:var(--muted); font-size:14px; margin-top:8px; }
+.case-link { font-size:12px; margin-top:12px; align-self:flex-start; min-height:30px; }
+.highlight-number { font-size:38px; color:var(--green); font-weight:650; line-height:1.5; letter-spacing:-1px; }
+.highlight-number small { font-size:13px; font-weight:400; letter-spacing:0; }
+.workflow { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-bottom:1px solid var(--line); gap:0; }
+.step { background:transparent; border:0; border-bottom:2px solid transparent; border-radius:0; text-align:left; padding:12px 10px 14px; min-width:0; }
+.step span { display:block; font-size:11px; color:var(--muted); margin-bottom:4px; }
+.step strong { font-size:14px; font-weight:550; }
+.step[aria-pressed=true] { color:var(--green); border-bottom-color:var(--green); }
+.step[aria-pressed=true] strong { font-weight:700; }
+.step-detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-6); padding:var(--space-5); margin-top:var(--space-4); background:white; border:1px solid var(--line); border-radius:var(--radius); align-items:start; overflow:clip; }
+.step-detail p { font-size:14px; color:var(--muted); }
+.micro-label { color:var(--muted); font-size:12px; font-weight:550; margin-bottom:12px; }
+.bullet-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.bullet-list li { padding-left:16px; position:relative; font-size:14px; }
+.bullet-list li:before { content:""; position:absolute; left:0; top:11px; width:4px; height:4px; border-radius:50%; background:#6a927b; }
+.step-output { border-left:1px solid var(--line); padding-left:var(--space-6); height:100%; }
+.step-output h3 { font-size:16px; font-weight:550; }
+.split-report { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6); margin-top:var(--space-5); padding-top:var(--space-5); border-top:1px solid var(--line); }
+.mini-card h3 { font-size:16px; }
+.mini-card p { font-size:14px; color:var(--muted); margin:0; }
+.evidence-shell { border:1px solid var(--line); border-radius:var(--radius); background:white; overflow:clip; }
+.evidence-top { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 24px; border-bottom:1px solid var(--line); }
+.study-name { font-size:20px; font-weight:650; }
+.study-name small { display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:3px; }
+.evidence-controls { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:20px 24px 0; }
+.evidence-controls>div { display:flex; align-items:center; gap:10px; }
+.control-label { font-size:12px; color:var(--muted); }
+.evidence-body { padding:var(--space-5); overflow:clip; }
+.question { font-size:20px; line-height:1.65; letter-spacing:-.2px; margin-bottom:var(--space-4); max-width:820px; }
+.population { color:var(--muted); font-size:13px; line-height:1.9; margin-bottom:var(--space-5); }
+.result-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.result-card { background:#f7f8f4; border-radius:10px; padding:20px 24px; }
+.result-card.accent { background:#e8f1ea; }
+.result-card .value { color:var(--ink); font-size:40px; font-weight:650; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+.result-card .label { font-size:13px; color:var(--muted); }
+.result-card p { font-size:12px; color:var(--muted); margin:4px 0 0; }
+.result-note { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5); margin-top:var(--space-5); }
+.result-note strong { display:block; font-size:15px; line-height:1.7; margin-bottom:8px; }
+.result-note p { font-size:14px; color:var(--muted); margin:0; }
+.idfs { border-top:1px solid var(--line); padding-top:var(--space-4); margin-top:var(--space-5); font-size:13px; color:var(--muted); line-height:1.9; }
+.evidence-footer { border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:start; gap:16px; flex-wrap:wrap; padding:16px 24px; font-size:12px; color:var(--muted); }
+.evidence-footer span { overflow-wrap:anywhere; }
+.patient-result .result-card .value { font-size:36px; }
+.people { display:grid; grid-template-columns:repeat(20,1fr); gap:4px; margin:14px 0; }
+.person { height:8px; border-radius:2px; background:#d1dad0; }
+.person.good { background:var(--green); }
+.legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:11px; color:var(--muted); }
+.legend i { display:inline-block; width:7px; height:7px; background:var(--green); border-radius:2px; margin-right:5px; }
+.legend i.other { background:#d1dad0; }
+.three-points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-5); margin-top:var(--space-5); }
+.point { padding-right:var(--space-5); }
+.point+.point { border-left:1px solid var(--line); padding-left:var(--space-5); }
+.point:last-child { padding-right:0; }
+.point h3 { font-size:15px; margin-bottom:8px; }
+.point p { color:var(--muted); font-size:14px; margin:0; }
+.rights-headline { font-size:18px; line-height:1.9; max-width:840px; margin-bottom:var(--space-5); }
+.rights-tabs { display:flex; flex-wrap:wrap; gap:8px 24px; border-bottom:1px solid var(--line); margin-bottom:var(--space-4); }
+.rights-tabs button { border:0; border-bottom:2px solid transparent; border-radius:0; padding:10px 0; min-height:44px; background:transparent; color:var(--muted); font-size:14px; }
+.rights-tabs button[aria-pressed=true] { color:var(--green); border-bottom-color:var(--green); font-weight:650; }
+.rights-result { display:grid; grid-template-columns:210px minmax(0,1fr); align-items:start; gap:var(--space-6); padding:var(--space-5); background:white; border:1px solid var(--line); border-radius:var(--radius); overflow:clip; }
+.rights-result h3 { font-size:17px; margin:10px 0 0; }
+.rights-result p { font-size:14px; color:var(--muted); margin:0; }
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:white; margin-top:var(--space-5); }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:14px; }
+th,td { padding:15px 18px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:12px; color:var(--muted); background:#edf2ea; font-weight:600; }
+td { color:#56685d; }
+td:first-child { font-weight:600; min-width:128px; }
+tr:last-child td { border-bottom:0; }
+td a { font-size:12px; }
+.nccn { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:var(--space-6); border-left:2px solid #c9a87b; background:#f7f6ed; padding:var(--space-5); margin-top:var(--space-5); }
+.nccn h3 { font-size:17px; }
+.nccn p { font-size:14px; color:#72715a; margin:0; }
+.nccn .eyebrow { color:var(--amber); margin-bottom:8px; }
+.nccn a { font-size:13px; }
+.pilot-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.pilot-card { padding:var(--space-5); border:1px solid var(--line); border-radius:var(--radius); background:white; }
+.pilot-card h3 { font-size:18px; }
+.pilot-card p { font-size:14px; color:var(--muted); }
+.formula { padding:16px 18px; background:var(--soft); border-radius:7px; color:var(--green); font-size:13px; line-height:2; margin-top:var(--space-5); }
+.checks { display:grid; gap:14px; margin-top:20px; }
+.check { display:flex; gap:12px; font-size:14px; color:var(--muted); }
+.check:before { content:"✓"; color:var(--green); font-weight:700; }
+.check strong { color:var(--ink); }
+.counter { border-left:2px solid #c9a87b; background:#f8f1e6; padding:var(--space-5); margin-top:var(--space-5); }
+.counter h3 { font-size:16px; color:var(--amber); }
+.counter p { font-size:14px; color:#796951; margin:0; }
+.sources { padding:0 24px 20px; background:white; border:1px solid var(--line); border-radius:var(--radius); }
+.sources details:first-child { margin-top:0; border-top:0; }
+.sources summary { min-height:68px; font-size:15px; font-weight:600; }
+.sources ol { padding-left:24px; color:var(--muted); font-size:13px; }
+.sources li { padding:12px 0 12px 5px; border-bottom:1px solid var(--line); scroll-margin-top:90px; overflow-wrap:anywhere; }
+.sources li:last-child { border:0; }
+.source-note { font-size:12px; color:var(--muted); margin:0; line-height:1.9; }
+.appendix { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:4px 24px; margin-top:var(--space-4); }
+.appendix>summary { min-height:60px; font-size:15px; font-weight:600; }
+.full-report { color:#485f51; font-size:15px; line-height:1.95; max-width:100%; padding-bottom:24px; }
+.full-report h1 { display:none; }
+.full-report h2 { font-size:23px; margin:40px 0 20px; }
+.full-report h3 { font-size:18px; margin:28px 0 16px; }
+.full-report p { font-size:15px; }
+.full-report ul,.full-report ol { padding-left:22px; }
+.full-report li { padding-bottom:7px; }
+.full-report .table-wrap { margin-bottom:var(--space-5); }
+.full-report table { min-width:550px; }
+.foot { display:flex; justify-content:space-between; align-items:center; gap:20px; border-top:1px solid var(--line); padding-top:var(--space-5); margin-top:var(--space-8); color:var(--muted); font-size:11px; }
+.foot a { text-decoration:none; }
+.to-top { padding:8px 0 8px 12px; min-height:40px; white-space:nowrap; }
+.print-note { display:none; }
+@supports (interpolate-size:allow-keywords) {
+  :root { interpolate-size:allow-keywords; }
+  details:not(.mobile-contents)::details-content { block-size:0; overflow:clip; transition:block-size var(--motion-layout) var(--ease),content-visibility var(--motion-layout) allow-discrete; }
+  details[open]:not(.mobile-contents)::details-content { block-size:auto; }
+}
+@media(min-width:1700px) { main { margin-left:calc(var(--rail) + (100vw - 1700px)/2); } }
+@media(max-width:1200px) {
+  :root { --rail:196px; }
+  .rail { padding:28px 14px; }
+  .brand { gap:9px; }
+  .brand strong { font-size:13px; }
+  main { padding:28px 32px 48px; }
+  .hero { grid-template-columns:minmax(0,1fr) 210px; gap:28px; }
+  h1 { font-size:38px; }
+  .hero-aside { padding:20px; }
+  .hero-time { font-size:36px; }
+  .metric { padding:0 20px; }
+  .metric-value { font-size:27px; }
+  .metric-value.neutral { font-size:23px; }
+  .section-head { flex-direction:column; align-items:start; gap:16px; }
+  .step { padding:10px 8px 12px; }
+  .step strong { font-size:13px; }
+  .step-detail { gap:24px; }
+  .step-output { padding-left:24px; }
+  .rights-result { grid-template-columns:180px minmax(0,1fr); gap:24px; }
+}
+@media(max-width:900px) {
+  :root { --rail:0px; }
+  html { scroll-padding-top:88px; }
+  .rail { display:none; }
+  .mobile-bar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px 24px; border-bottom:1px solid var(--line); background:var(--paper); position:sticky; top:0; z-index:40; }
+  .mobile-bar>strong { font-size:14px; }
+  .mobile-contents { border:0; margin:0; }
+  .mobile-contents>summary { min-height:36px; padding:4px 0 4px 12px; gap:10px; font-size:13px; }
+  .mobile-contents>summary:after { content:none; }
+  .mobile-contents nav { position:absolute; top:calc(100% + 1px); right:24px; width:min(280px,calc(100vw - 64px)); padding:12px; border:1px solid var(--line); border-radius:0 0 10px 10px; background:var(--white); box-shadow:0 10px 24px #1d302c0d; }
+  .mobile-contents nav a { min-height:44px; font-size:14px; }
+  main { margin-left:0; padding:24px; }
+  .topline { margin-bottom:24px; }
+  .skip { left:24px; }
+  .section { padding-top:56px; scroll-margin-top:88px; }
+  h2 { font-size:26px; }
+  .hero { grid-template-columns:minmax(0,1fr) 200px; gap:24px; }
+  h1 { font-size:35px; }
+  .hero-desc { font-size:14px; }
+  .workflow { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .step { padding:10px 12px; }
+  .step strong { font-size:14px; }
+  .rights-tabs { gap:8px 20px; }
+  .nccn { gap:24px; }
+}
+@media(max-width:620px) {
+  main { padding:24px 20px 36px; }
+  .mobile-bar { padding:10px 20px; }
+  .mobile-contents nav { right:20px; }
+  .topline { gap:12px; font-size:11px; align-items:center; }
+  .topline>span { max-width:190px; }
+  .outline-btn { min-height:38px; font-size:11px; padding:6px 10px; }
+  .hero { grid-template-columns:1fr; gap:24px; }
+  h1 { font-size:34px; line-height:1.4; letter-spacing:-.8px; margin-bottom:20px; }
+  .kicker { margin-bottom:12px; font-size:12px; }
+  .hero-desc { font-size:15px; }
+  .hero-actions { gap:16px; margin-top:20px; }
+  .primary-link { padding:10px 14px; }
+  .hero-aside { display:grid; grid-template-columns:122px minmax(0,1fr); align-items:center; column-gap:20px; padding:20px; }
+  .hero-aside .eyebrow { grid-column:1; font-size:11px; }
+  .hero-time { grid-column:1; font-size:34px; margin:8px 0 0; }
+  .hero-aside p { grid-column:2; grid-row:1/3; font-size:12px; }
+  .hero-time small { font-size:11px; margin-top:5px; }
+  .overview-note { display:block; }
+  .overview-note strong { display:block; margin-bottom:4px; }
+  .callout { padding:14px 16px; font-size:13px; }
+  .metrics { grid-template-columns:1fr; padding:0; margin-top:24px; }
+  .metric,.metric:first-child,.metric:last-child { padding:20px 0; display:grid; grid-template-columns:138px minmax(0,1fr); align-items:center; column-gap:16px; }
+  .metric+.metric { border-left:0; border-top:1px solid var(--line); }
+  .metric .eyebrow { grid-column:2; grid-row:1; font-size:11px; }
+  .metric-value { grid-column:1; grid-row:1/3; font-size:29px; margin:0; }
+  .metric:nth-child(2) .metric-value { font-size:22px; letter-spacing:-.7px; }
+  .metric-value.neutral { font-size:23px; }
+  .metric p { grid-column:2; font-size:12px; }
+  .section { padding-top:48px; }
+  h2 { font-size:24px; }
+  .section-intro { font-size:14px; }
+  .case-grid { grid-template-columns:1fr; gap:16px; }
+  .case { padding:20px; }
+  .case h3 { font-size:18px; }
+  .case-sub { font-size:12px; }
+  .badge { font-size:11px; }
+  .filter { width:100%; }
+  .filter button { flex:1; min-height:40px; padding:6px 7px; font-size:12px; }
+  .bar-row { grid-template-columns:48px minmax(0,1fr) 80px; gap:9px; font-size:11px; }
+  .bar-row strong { font-size:12px; }
+  .workflow { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .step { padding:10px 4px; }
+  .step span { font-size:10px; }
+  .step strong { font-size:13px; }
+  .step-detail { grid-template-columns:1fr; padding:20px; gap:20px; }
+  .step-detail h3 { font-size:18px; }
+  .step-output { border-left:0; border-top:1px solid var(--line); padding:20px 0 0; }
+  .step-output h3 { font-size:16px; }
+  .split-report,.result-note,.pilot-grid,.nccn { grid-template-columns:1fr; }
+  .split-report { gap:24px; }
+  .evidence-top { align-items:start; flex-direction:column; padding:20px; gap:16px; }
+  .evidence-controls { padding:16px 20px 0; }
+  .evidence-controls .badge { padding-left:0; background:transparent; }
+  .evidence-body { padding:20px; }
+  .question { font-size:18px; }
+  .population { font-size:13px; }
+  .result-grid { grid-template-columns:1fr; gap:12px; }
+  .result-card { padding:16px 20px; }
+  .result-card .value { font-size:36px; }
+  .patient-result .result-card .value { font-size:32px; }
+  .result-note { gap:20px; }
+  .idfs { font-size:13px; }
+  .evidence-footer { padding:16px 20px; font-size:11px; }
+  .three-points { grid-template-columns:1fr; gap:20px; }
+  .point,.point+.point { padding:0; border:0; }
+  .point+.point { border-top:1px solid var(--line); padding-top:20px; }
+  .point h3 { font-size:16px; }
+  .rights-headline { font-size:16px; }
+  .rights-tabs { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+  .rights-tabs button { font-size:13px; text-align:left; }
+  .rights-result { grid-template-columns:1fr; gap:16px; padding:20px; }
+  .rights-result h3 { margin-top:7px; }
+  .table-wrap:has(.responsive-table) { border:0; background:transparent; overflow:visible; }
+  .responsive-table { display:block; min-width:0!important; font-size:14px; }
+  .responsive-table thead { display:none; }
+  .responsive-table tbody { display:grid; gap:12px; }
+  .responsive-table tr { display:block; padding:12px 18px; border:1px solid var(--line); border-radius:10px; background:white; }
+  .responsive-table td { display:block; padding:8px 0; border:0; min-width:0; font-weight:400; overflow-wrap:anywhere; }
+  .responsive-table td:before { display:block; content:attr(data-label); color:var(--muted); font-size:11px; font-weight:500; margin-bottom:3px; }
+  .responsive-table td:first-child { color:var(--ink); font-weight:650; }
+  .nccn,.pilot-card,.counter { padding:20px; }
+  .sources { padding:0 20px 20px; }
+  .appendix { padding:4px 20px; }
+  .full-report,.full-report p { font-size:15px; }
+  .full-report h2 { font-size:21px; }
+  .full-report h3 { font-size:17px; }
+  .foot { flex-direction:column; align-items:start; gap:10px; margin-top:48px; }
+  .to-top { padding-left:0; }
+}
+@media(max-width:380px) {
+  h1 { font-size:29px; }
+  .hero-aside { grid-template-columns:108px minmax(0,1fr); gap:12px; padding:16px; }
+  .hero-aside .eyebrow { font-size:10px; }
+  .hero-time { font-size:31px; }
+  .hero-aside p { font-size:11px; }
+  .metric,.metric:first-child,.metric:last-child { grid-template-columns:1fr; row-gap:4px; }
+  .metric .eyebrow { grid-column:1; grid-row:1; }
+  .metric-value { grid-column:1; grid-row:2; }
+  .metric p { grid-column:1; grid-row:3; }
+  .filter button { padding:5px 4px; font-size:11px; }
+  .bar-row { grid-template-columns:42px minmax(0,1fr) 70px; gap:7px; }
+  .bar-row strong { font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after,details::details-content { animation:none!important; transition:none!important; }
+}
+@media print {
+  @page { size:A4; margin:16mm 14mm; }
+  html { scrollbar-gutter:auto; scroll-behavior:auto; }
+  body { background:white; color:#172d21; font-size:10pt; }
+  .rail,.mobile-bar,.topline button,.hero-actions,.filter,.rights-tabs,.to-top,.appendix>summary { display:none!important; }
+  main { margin:0; padding:0; max-width:none; }
+  .topline { margin-bottom:16px; }
+  .hero { grid-template-columns:1fr 180px; gap:24px; }
+  h1 { font-size:29px; }
+  .hero-desc { font-size:11px; }
+  .hero-aside { display:block; padding:16px; }
+  .hero-aside p { font-size:10px; }
+  .hero-time { font-size:30px; }
+  .metrics { margin-top:20px; padding:16px 0; grid-template-columns:repeat(3,1fr); }
+  .metric,.metric:first-child,.metric:last-child { display:block; padding:0 16px; }
+  .metric:first-child { padding-left:0; }
+  .metric+.metric { border-top:0; border-left:1px solid var(--line); }
+  .metric-value,.metric:nth-child(2) .metric-value { font-size:24px; }
+  .metric-value.neutral { font-size:20px; }
+  .metric p,.metric .eyebrow { font-size:10px; }
+  .section { padding-top:32px; }
+  .section-head { margin-bottom:16px; break-after:avoid; }
+  h2 { font-size:23px; }
+  h3 { break-after:avoid; }
+  .section-intro { font-size:11px; }
+  .case,.point,.pilot-card,.mini-card,.nccn,.counter,.hero-aside { break-inside:avoid; }
+  .case-grid { gap:12px; grid-template-columns:1fr 1fr; }
+  .case { padding:16px; }
+  .case p { font-size:10px; }
+  .case h3 { font-size:15px; }
+  .case-sub,.badge,.year,.bar-row { font-size:9px; }
+  .workflow { grid-template-columns:repeat(6,1fr); }
+  .step { padding:8px 4px; }
+  .step strong { font-size:10px; }
+  .step-detail,.evidence-body,.rights-result { min-height:0!important; height:auto!important; overflow:visible; }
+  .step-detail { grid-template-columns:1fr 1fr; padding:16px; }
+  .step-detail p,.bullet-list li,.point p,.mini-card p,.pilot-card p,.check,.counter p,.nccn p { font-size:10px; }
+  .step-output { border-top:0; border-left:1px solid var(--line); padding:0 0 0 20px; }
+  .evidence-shell { overflow:visible; }
+  .evidence-top { flex-direction:row; padding:16px; }
+  .evidence-controls { padding:12px 16px 0; }
+  .evidence-body { padding:16px; }
+  .result-grid { grid-template-columns:1fr 1fr; }
+  .result-card { padding:16px; }
+  .result-card .value { font-size:30px; }
+  .result-note { grid-template-columns:1fr 1fr; }
+  .result-note p,.idfs { font-size:10px; }
+  .segmented { border:0; padding:0; background:transparent; }
+  .segmented button:not([aria-pressed=true]) { display:none; }
+  .three-points { grid-template-columns:repeat(3,1fr); }
+  .rights-result { grid-template-columns:180px 1fr; }
+  .rights-result p { font-size:11px; }
+  .table-wrap { overflow:visible; }
+  table { font-size:9px; }
+  th,td { padding:9px 11px; }
+  .responsive-table,.responsive-table table { display:table; width:100%; }
+  .responsive-table thead { display:table-header-group; }
+  .responsive-table tbody { display:table-row-group; }
+  .responsive-table tr { display:table-row; padding:0; border:0; }
+  .responsive-table td { display:table-cell; padding:9px 11px; border-bottom:1px solid var(--line); font-size:9px; }
+  .responsive-table td:before { display:none; }
+  .full-report table { min-width:0; }
+  .sources li { break-inside:avoid; font-size:9px; }
+  .full-report,.full-report p { font-size:10px; }
+  .full-report h2 { font-size:18px; }
+  .full-report h3 { font-size:14px; }
+  .pilot-grid,.nccn,.split-report { grid-template-columns:1fr 1fr; }
+  a { color:inherit; }
+  .print-note { display:block; font-size:10px; color:#666; margin-top:16px; }
+  .foot { margin-top:24px; }
+  details::details-content { block-size:auto!important; overflow:visible!important; }
+  *,*::before,*::after,details::details-content { transition:none!important; animation:none!important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">跳至正文</a>
+<aside class="rail" aria-label="报告导航">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">MD</div><div><strong>AI MDT 研究札记</strong></div></div>
+
+  <nav><a href="#overview" class="active"><span>00</span>核心判断</a><a href="#cases"><span>01</span>真实实例</a><a href="#workflow"><span>02</span>流程提效</a><a href="#evidence"><span>03</span>Evidence 展示</a><a href="#rights"><span>04</span>版权与授权</a><a href="#pilot"><span>05</span>如何验证</a><a href="#sources"><span>06</span>来源与完整报告</a></nav>
+  <div class="rail-bottom"><p>核查于 2026.12.03</p><a href="#sources">19 项研究与政策来源 ↗</a></div>
+</aside>
+<div class="mobile-bar"><strong>AI MDT 研究札记</strong><details class="mobile-contents" id="mobile-toc"><summary>目录<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></summary><nav aria-label="章节目录"><a href="#overview" class="active"><span>00</span>核心判断</a><a href="#cases"><span>01</span>真实实例</a><a href="#workflow"><span>02</span>流程提效</a><a href="#evidence"><span>03</span>Evidence 展示</a><a href="#rights"><span>04</span>版权与授权</a><a href="#pilot"><span>05</span>如何验证</a><a href="#sources"><span>06</span>来源与完整报告</a></nav></details></div>
+<main id="main">
+  <div class="topline"><span>2026.12.03 · 中国大陆院内 · 患者参会</span><button class="outline-btn" id="print-btn" type="button">打印 / 保存 PDF</button></div>
+  <section id="overview" aria-labelledby="hero-title">
+    <div class="hero">
+      <div><div class="kicker">乳腺肿瘤 AI MDT 调研</div><h1 id="hero-title">把资料、分歧与证据<br><em>连进同一场讨论</em></h1><p class="hero-desc">从患者上传到医生审核，先整理好可核对原件的病例摘要，明确讨论问题，并附上判断依据。先减少重复整理和记录，再核对总耗时是否下降。</p><div class="hero-actions"><a class="primary-link" href="#evidence">查看 Evidence 示例<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="text-link" href="#cases">浏览研究实例 ↗</a></div></div>
+      <div class="hero-aside"><div class="eyebrow">当前观摩到的会诊时长</div><div class="hero-time">15–20<small>分钟 / 例</small></div><p>患者参加，500 元 / 号。各环节还没分别计时，目前无法判断能缩短多少。</p></div>
+    </div>
+    <div class="callout overview-note"><strong>先计时，再判断提效</strong><span>会前评论可能只是把工作提前。各位医生会前阅读、异步评论、会上讨论和会后复核的人分钟要加在一起，同时检查患者沟通和共同决策的质量。</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="eyebrow">LLM 摘要 · 模拟乳腺病例</div><div class="metric-value">1分52秒</div><p>26 名医生的摘要准备平均节时<a href="#ref-1">[1]</a></p></div>
+      <div class="metric"><div class="eyebrow">数字 MDT · 真实混合癌种</div><div class="metric-value">10.16 → 8.00</div><p>会中讨论均值，单位：分钟<a href="#ref-2">[2]</a></p></div>
+      <div class="metric"><div class="eyebrow">真实乳腺 MDT · 重要反例</div><div class="metric-value neutral">无显著节时</div><p>质量提高，会议中位时长 12 → 13 分钟<a href="#ref-3">[3]</a></p></div>
+    </div>
+  </section>
+
+  <section class="section" id="cases" aria-labelledby="cases-title">
+    <div class="section-head"><div><div class="section-no" aria-hidden="true">01</div><h2 id="cases-title">已有实例，收益出现在哪一段？</h2><p class="section-intro">真实流程研究、模拟任务和应用报道能说明的问题不同，需要分别看。</p></div><div class="filter" aria-label="筛选研究类型"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="real" aria-pressed="false">真实流程</button><button type="button" data-filter="simulation" aria-pressed="false">模拟研究</button><button type="button" data-filter="report" aria-pressed="false">应用报道</button></div></div>
+    <p id="filter-status" class="sr-only" aria-live="polite">显示全部 4 个实例</p>
+    <div class="case-grid">
+      <article class="case" data-kind="simulation"><div class="case-top"><span class="badge">模拟研究 · LLM</span><span class="year">2026</span></div><h3>Roche · 可追溯的会前摘要</h3><div class="case-sub">26 名肿瘤科医生 · 合成乳腺癌病例</div><div class="study-chart" aria-label="摘要准备时间从8分47秒降至6分55秒"><div class="bar-row"><span>手写摘要</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><strong>8分47秒</strong></div><div class="bar-row"><span>LLM 辅助</span><div class="bar-track"><div class="bar good" style="width:78.75%"></div></div><strong>6分55秒</strong></div></div><p class="case-result">平均节省 1 分 52 秒；完整性提高。</p><p class="case-copy"><strong>借鉴：</strong>医生审校 AI 起草的摘要，可以修改内容，也能查看每个要点的原文依据。</p><details><summary>研究边界</summary><p>研究开始前已生成摘要，计时不包括患者上传、OCR、补资料、真实临床复核和患者沟通。正确性与简洁性差异不显著；研究有 Roche 资助，作者存在相关利益关系。</p></details><a class="case-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12863596/" target="_blank" rel="noopener noreferrer">查看原始研究 ↗</a></article>
+      <article class="case" data-kind="real"><div class="case-top"><span class="badge">真实流程 · 数字化平台</span><span class="year">2025</span></div><h3>台湾土城医院 · navify MDT</h3><div class="case-sub">377 例混合癌种 · 乳腺癌 41 例</div><div class="study-chart" aria-label="讨论均值从10.16分钟降至8分钟"><div class="bar-row"><span>传统流程</span><div class="bar-track"><div class="bar" style="width:100%"></div></div><strong>10.16分钟</strong></div><div class="bar-row"><span>数字 MDT</span><div class="bar-track"><div class="bar good" style="width:78.74%"></div></div><strong>8.00分钟</strong></div></div><p class="case-result">意见录入 EMR 另从 8.61 降至 2.02 分钟。</p><p class="case-copy"><strong>借鉴：</strong>在同一页面查看资料、关键影像和讨论意见，减少会后复制粘贴。</p><details><summary>研究边界与“35%”口径</summary><p>研究未对患者个体随机分组，也未单独报告乳腺癌亚组结果，不能把节时归因于大模型。论文的全流程 −35.37% 只对应进入第二次讨论的 69 对 38 例，并非全部 377 例。平台当时未接通院内系统，部分录入步骤反而更慢。研究获得 Roche 经费支持。</p></details><a class="case-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11815928/" target="_blank" rel="noopener noreferrer">查看原始研究 ↗</a></article>
+      <article class="case" data-kind="real"><div class="case-top"><span class="badge amber">真实乳腺流程 · 反例</span><span class="year">2025</span></div><h3>Roswell Park · 质量提高，未节时</h3><div class="case-sub">单中心前后比较 · 39 例 vs 47 例</div><div class="study-chart" aria-label="每例总评议中位时长从12分钟变为13分钟，差异不显著"><div class="bar-row"><span>平台前</span><div class="bar-track"><div class="bar" style="width:92.31%"></div></div><strong>12分钟</strong></div><div class="bar-row"><span>平台后</span><div class="bar-track"><div class="bar warn" style="width:100%"></div></div><strong>13分钟</strong></div></div><p class="case-result">时长差异不显著；会议质量、共识率提高。</p><p class="case-copy"><strong>借鉴：</strong>单独写明“为什么请 MDT 讨论”，同时看讨论质量和耗时。</p><details><summary>研究边界</summary><p>这是一项小样本前后比较，研究的是主要由医务人员参加的病例会议。指南符合率、会议到治疗的时间均未显著改善；达成共识的比例提高，也不等于治疗更正确或患者结局更好。研究有 Roche 资助。</p></details><a class="case-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12691579/" target="_blank" rel="noopener noreferrer">查看原始研究 ↗</a></article>
+      <article class="case" data-kind="report"><div class="case-top"><span class="badge gray">国内应用报道</span><span class="year">2024</span></div><h3>瑞金 MDT4BC · 专病数据与循证</h3><div class="case-sub">长期专病数据库 · 机器学习与证据匹配</div><div class="highlight-number">17,000+<small> 名患者</small></div><p class="case-result">这是 2024 年报道的累计服务人数，没有公开的节时对照。</p><p class="case-copy"><strong>借鉴：</strong>把专病数据库、诊疗规范和证据用于科室现有流程，优先对接已有系统。</p><details><summary>应用证据能说明什么</summary><p>这则报道说明，国内已有长期建设的专病数据库和辅助决策系统。服务人数不等于活跃或付费人数；报道不能证明新一代 LLM 多智能体有效，也未证实具体节时幅度。</p></details><a class="case-link" href="https://www.51ldb.com/shsldb/jk/content/018f605cff2dc0010000b9ff6f110fdc.htm" target="_blank" rel="noopener noreferrer">查看应用报道 ↗</a></article>
+    </div>
+    <div class="callout amber"><strong>外推边界：</strong>本次未检得直接对应“患者付费且在场、15–20 分钟乳腺 MDT”的 AI 全流程净节时对照研究。医务人员内部肿瘤病例讨论的结果，不能直接套用到这一场景。</div>
+  </section>
+
+  <section class="section" id="workflow" aria-labelledby="workflow-title">
+    <div class="section-head"><div><div class="section-no" aria-hidden="true">02</div><h2 id="workflow-title">六个环节，优先减少重复劳动</h2><p class="section-intro">在现有扫码上传、AI 结构化、会前评论、会中记录和双份报告的基础上，补上资料核对与医生确认。</p></div></div>
+    <div class="workflow" aria-label="选择流程环节"><button class="step" type="button" data-step="0" aria-pressed="true"><span>会前 · 01</span><strong>上传检查</strong></button><button class="step" type="button" data-step="1" aria-pressed="false"><span>会前 · 02</span><strong>摘要核对</strong></button><button class="step" type="button" data-step="2" aria-pressed="false"><span>会前 · 03</span><strong>评论聚焦</strong></button><button class="step" type="button" data-step="3" aria-pressed="false"><span>会中 · 04</span><strong>按需查证</strong></button><button class="step" type="button" data-step="4" aria-pressed="false"><span>会中 · 05</span><strong>确认结论</strong></button><button class="step" type="button" data-step="5" aria-pressed="false"><span>会后 · 06</span><strong>双份报告</strong></button></div>
+    <div class="step-detail" id="step-detail" aria-live="polite"></div>
+    <div class="split-report"><div class="mini-card"><h3>医生版：能追溯，能执行</h3><p>保留关键病史及来源、必要的讨论要点、共识与保留意见、判断依据，以及待办事项和责任人。</p></div><div class="mini-card"><h3>患者版：听得懂，知道下一步</h3><p>说明经审核的病史与结论、选择理由、重要风险、替代方案、不确定性和下一步安排，可省略逐字讨论。</p></div></div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="section-head"><div><div class="section-no" aria-hidden="true">03</div><h2 id="evidence-title">证据要回答：为什么适合这位患者？</h2><p class="section-intro">会前准备并核对证据，会中有分歧时再展开。医生可以查细节，患者能看到选项、绝对获益与风险。</p></div></div>
+    <div class="evidence-shell">
+      <div class="evidence-top"><div class="study-name">RxPONDER <small>2021 年原始发表 · 证据展示示例</small></div><div class="segmented" aria-label="证据展示视图"><button type="button" data-view="doctor" aria-pressed="true">医生核查</button><button type="button" data-view="patient" aria-pressed="false">患者解释</button></div></div>
+      <div class="evidence-controls"><div><span class="control-label">切换研究分层</span><div class="segmented" aria-label="研究绝经状态分层"><button type="button" data-cohort="post" aria-pressed="true">绝经后</button><button type="button" data-cohort="pre" aria-pressed="false">绝经前</button></div></div><span class="badge gray">原始研究结果 ≠ 当前个体建议</span></div>
+      <div class="evidence-body" id="evidence-body" aria-live="polite"></div>
+      <div class="evidence-footer"><span>Kalinsky et al. · NEJM 2021 · DOI 10.1056/NEJMoa2108873</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/" target="_blank" rel="noopener noreferrer">核对原始结果 ↗</a></div>
+    </div>
+    <div class="three-points"><div class="point"><h3>绑定具体主张</h3><p>找到真实文献后，还要检查它是否支持当前判断，并列出相反证据和研究局限。<a href="#ref-6">[6]</a></p></div><div class="point"><h3>绑定病例条件</h3><p>分别显示哪些条件匹配、哪些不匹配、哪些还缺信息；关键字段可回查病例原件。</p></div><div class="point"><h3>绑定来源版本</h3><p>把同一试验的多次发表放在同一条目下，保留中期、最终和长期随访版本。<a href="#ref-9">[9]</a></p></div></div>
+    <details><summary>会议工作台如何布局？</summary><p>顶栏显示当前病例和本次要解决的问题；左侧放病程时间线与关键字段，中间放备选方案、专科意见和未解决的分歧，右侧放支持当前判断的证据卡。点击卡片可查看原文对应位置。语音识别或新检索找到的内容先供医生查看，确认后再投屏；患者视图由医生主动切换。</p></details>
+  </section>
+
+  <section class="section" id="rights" aria-labelledby="rights-title">
+    <div class="section-head"><div><div class="section-no" aria-hidden="true">04</div><h2 id="rights-title">需要买版权吗？先看内容和动作</h2><p class="section-intro">即使在院内使用，医生个人阅读、AI 处理、共享上屏、录屏和患者下载，也需要分别确认许可范围。</p></div></div>
+    <p class="rights-headline">第一版可先采用<strong>原创事实概述、合规开放内容和来源跳转</strong>，再为经常使用且不可替代的内容谈许可。</p>
+    <div class="rights-tabs" aria-label="选择内容使用方式"><button type="button" data-rights="summary" aria-pressed="true">原创摘要与链接</button><button type="button" data-rights="figure" aria-pressed="false">原图与原表</button><button type="button" data-rights="rag" aria-pressed="false">指南集成与 RAG</button><button type="button" data-rights="export" aria-pressed="false">患者报告与录屏</button></div>
+    <div class="rights-result" id="rights-result" aria-live="polite"></div>
+    <div class="table-wrap"><table><caption class="sr-only">开放获取与许可证的区别</caption><thead><tr><th>内容标识</th><th>可以如何使用</th><th>仍须核实</th></tr></thead><tbody><tr><td>CC BY 4.0</td><td>按条款复制、改编及商业使用</td><td>署名、许可链接、改动说明；第三方图注 <a href="#ref-11">[11]</a></td></tr><tr><td>CC BY-NC</td><td>限非商业用途</td><td>看具体用途，不能仅凭“公立医院”判断 <a href="#ref-12">[12]</a></td></tr><tr><td>CC BY-ND</td><td>按条款分享未经改编的材料</td><td>翻译和改编后分享，需另行核权 <a href="#ref-13">[13]</a></td></tr><tr><td>PMC / 免费可读</td><td>提供阅读访问</td><td>不代表任意再利用；文中第三方图可能另有版权 <a href="#ref-14">[14]</a></td></tr></tbody></table></div>
+    <div class="nccn"><div><div class="eyebrow">NCCN · 需要单列处理</div><h3>个人查阅许可，不等于 AI 集成许可</h3><p>现行 EULA 对复制、处理和 AI 输入另有限制。“只做 RAG、不训练”不足以证明已获得许可。</p></div><div><p style="margin-bottom:12px">如果要自动读取指南、嵌入诊疗路径或导出内容，应确认书面许可是否覆盖这些用途。NCCN 已有 HIT 与开发者授权渠道；CSCO、ESMO 的条款需要分别核对。</p><a href="https://www.nccn.org/footermenu/end-user-license-agreement" target="_blank" rel="noopener noreferrer">EULA ↗</a>　<a href="https://www.nccn.org/business-policy/business/health-information-technology-licenses" target="_blank" rel="noopener noreferrer">HIT 许可 ↗</a>　<a href="https://www.nccn.org/footermenu/developer-api" target="_blank" rel="noopener noreferrer">开发者授权 ↗</a></div></div>
+    <details><summary>向权利方询价时，具体问什么？</summary><div class="table-wrap"><table><tbody><tr><td>内容</td><td>指南版本与章节、期刊年份、全文或图表、第三方权利。</td></tr><tr><td>接收者</td><td>单家医院、医生、患者、家属、远程参会者。</td></tr><tr><td>动作</td><td>缓存、RAG、翻译、共享上屏、录屏、PDF、打印。</td></tr><tr><td>部署与留档</td><td>院内或第三方处理；更新、合同终止后历史报告保留。</td></tr><tr><td>计费</td><td>按院、账号、并发、调用或内容；质量审核与最低采购。</td></tr></tbody></table></div><p>先查院方已有合同。未查到适用于本场景的统一公开报价，因此不估计费用。适当引用须满足《著作权法》第 24 条的条件，不能只标注出处就默认可以使用。</p></details>
+  </section>
+
+  <section class="section" id="pilot" aria-labelledby="pilot-title">
+    <div class="section-head"><div><div class="section-no" aria-hidden="true">05</div><h2 id="pilot-title">先计时，再判断是否真的提效</h2><p class="section-intro">目前还没分别记录各环节耗时，也不清楚医院订阅了哪些资源。先记录现有流程的耗时，再查清内容合同允许怎样使用。</p></div></div>
+    <div class="pilot-grid"><div class="pilot-card"><div class="micro-label">工作有没有转移？</div><h3>把所有医生的人分钟算进去</h3><p>按病例复杂度、首诊或复发、材料完整程度分组，分别记录准备、评论、讨论、解释和会后复核的耗时。</p><div class="formula">医生总劳动 = 各医生的<br><strong>会前阅读与评论 + 会中参与 + 会后审核与返工</strong><br>4 位医生共同开会 1 分钟 = 4 个医生人分钟</div><p style="margin:14px 0 0">另行记录护士、协调员和患者的工作量，检查是否只是把劳动转给了其他人。</p></div><div class="pilot-card"><div class="micro-label">省下时间后保留什么？</div><h3>把质量与体验一起验收</h3><div class="checks"><div class="check"><span><strong>关键事实：</strong>影响决策的字段错漏、补件次数。</span></div><div class="check"><span><strong>Evidence：</strong>引用真实、支持主张、患者适用、版本正确。</span></div><div class="check"><span><strong>报告：</strong>重大修改、条件遗漏、前后矛盾、签署耗时。</span></div><div class="check"><span><strong>患者：</strong>理解理由及下一步，重要问题得到回答。</span></div><div class="check"><span><strong>比较对象：</strong>标准模板、协调员、普通数字 MDT 平台。</span></div></div></div></div>
+    <div class="counter"><h3>什么证据会改变当前建议？</h3><p>如果时间主要花在必要的患者沟通上，就应优先改善解释质量；如果审核和异步评论增加了总人时，就应缩小自动化范围；如果院方已有充分许可，就可使用合同覆盖的内容。只有病例复杂度可比、医生总劳动下降，且关键错漏不增加、患者理解程度不下降，才更有依据认定系统实现了净提效。</p></div>
+  </section>
+
+  <section class="section" id="sources" aria-labelledby="sources-title">
+    <div class="section-head"><div><div class="section-no" aria-hidden="true">06</div><h2 id="sources-title">让每个判断都有出处</h2><p class="section-intro">数字可回到原始研究核对，授权范围可查官方条款。完整报告也说明了检索方法、研究局限，以及哪些情况会改变当前判断。</p></div></div>
+    <div class="sources"><details id="source-details"><summary>研究、指南与政策来源 · 19 项</summary><ol id="source-list"><li id="ref-1">Lajmi N, Patel M, Obery G, et al. “Simulation-Based Evaluation of a Large Language Model-Enabled Clinical Decision Support Platform in Oncology.” <em>JCO Clinical Cancer Informatics</em>, 2026. DOI: 10.1200/CCI-25-00244。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12863596/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-2">Chang LCF, Kuo HC, Wang HM, et al. “The Use of an Integrated Digital Tool to Improve the Efficiency of Multidisciplinary Tumor Boards—A Prospective Trial in Taiwan.” <em>Cancers</em>, 2025;17:444。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11815928/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-3">Sabih Q, Ibekwe O, Gaudioso C, et al. “Impact of a technology enhanced breast multidisciplinary cancer conference.” <em>Surgical Oncology Insight</em>, 2025;2:100135。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12691579/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-4">黄佳慧、张男，《【医学前沿】瑞金医院乳腺疾病诊治中心首创一站式多学科诊治乳腺疾病模式》，劳动观察，2024-05-10。<a href="https://www.51ldb.com/shsldb/jk/content/018f605cff2dc0010000b9ff6f110fdc.htm" target="_blank" rel="noopener noreferrer">报道 ↗</a></li>
+<li id="ref-5">Hart SN, Bergamaschi TS. “Agent-based large language model system for extracting structured data from breast cancer synoptic reports: a dual-validation study.” <em>JAMIA Open</em>, 2026. DOI: 10.1093/jamiaopen/ooag016。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12932940/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-6">Buonaiuto R, Caltavituro A, et al. “Analysis of Large Language Model Decision Making in Hormone Receptor–Positive/Human Epidermal Growth Factor Receptor 2–Negative Early Breast Cancer.” <em>JCO Clinical Cancer Informatics</em>, 2026. DOI: 10.1200/CCI-25-00230。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12986038/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-7">Kalinsky K, Barlow WE, et al. “21-Gene Assay to Inform Chemotherapy Benefit in Node-Positive Breast Cancer.” <em>NEJM</em>, 2021;385:2336–2347。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-8">NICE. <em>Shared decision making</em>, NG197，尤其 Recommendations 1.2–1.4。<a href="https://www.nice.org.uk/guidance/ng197/chapter/Recommendations" target="_blank" rel="noopener noreferrer">建议全文 ↗</a></li>
+<li id="ref-9">Rugo H, Forsythe A, et al. “Development and validation of a human-supervised AI-augmented living oncology evidence platform: a breast cancer pilot study.” <em>ESMO Real World Data and Digital Oncology</em>, 2026;13:100770。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13563553/" target="_blank" rel="noopener noreferrer">全文 ↗</a></li>
+<li id="ref-10">国家版权局，《中华人民共和国著作权法》，重点第 24、26、29 条。<a href="https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html" target="_blank" rel="noopener noreferrer">官方全文 ↗</a></li>
+<li id="ref-11">Creative Commons. CC BY 4.0。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">许可 ↗</a></li>
+<li id="ref-12">Creative Commons. CC BY-NC 4.0。<a href="https://creativecommons.org/licenses/by-nc/4.0/legalcode.en" target="_blank" rel="noopener noreferrer">法律文本 ↗</a></li>
+<li id="ref-13">Creative Commons. CC BY-ND 4.0。<a href="https://creativecommons.org/licenses/by-nd/4.0/legalcode.en" target="_blank" rel="noopener noreferrer">法律文本 ↗</a></li>
+<li id="ref-14">U.S. National Library of Medicine. PMC Copyright Notice。<a href="https://pmc.ncbi.nlm.nih.gov/about/copyright/" target="_blank" rel="noopener noreferrer">官方政策 ↗</a></li>
+<li id="ref-15">NCCN. End User License Agreement，尤其第 3(A)、3(C)、7 条。<a href="https://www.nccn.org/footermenu/end-user-license-agreement" target="_blank" rel="noopener noreferrer">官方协议 ↗</a></li>
+<li id="ref-16">NCCN. NCCN Content in Health Information Technologies。<a href="https://www.nccn.org/business-policy/business/health-information-technology-licenses" target="_blank" rel="noopener noreferrer">HIT 许可 ↗</a></li>
+<li id="ref-17">NCCN. Developer API。<a href="https://www.nccn.org/footermenu/developer-api" target="_blank" rel="noopener noreferrer">授权路径 ↗</a></li>
+<li id="ref-18">Elsevier. Permissions；Text and data mining。<a href="https://www.elsevier.com/about/policies-and-standards/copyright/permissions" target="_blank" rel="noopener noreferrer">图文权限 ↗</a>；<a href="https://www.elsevier.com/about/policies-and-standards/text-and-data-mining" target="_blank" rel="noopener noreferrer">TDM 政策 ↗</a></li>
+<li id="ref-19">NCCN. Permission to Cite or Use NCCN Content。<a href="https://www.nccn.org/permissions" target="_blank" rel="noopener noreferrer">使用及链接政策 ↗</a></li></ol></details><p class="source-note">本次检索并非穷尽性系统综述，部分接口访问受限。对于未取得的条款和不清楚的订阅范围，没有作肯定判断。来源链接需要联网访问。</p></div>
+    <details class="appendix" id="full-report-details"><summary>展开完整调研正文</summary><div class="full-report"><p>核查日期：2026 年 12 月 3 日。适用场景：中国大陆医院内部的乳腺肿瘤 MDT，患者参加讨论。</p>
+<h2>摘要</h2>
+<p>现有流程包括患者扫码上传、AI 整理病历、医生会前评论、会中记录，以及医生审核后分别出具医生版和患者版报告。接下来值得完善的是资料复核、会前问题整理、证据与患者条件的对应关系，以及结论后的执行安排。公开研究支持会前摘要和减少记录劳动的价值，但还不能承诺将患者在场的 15–20 分钟会诊缩短到某个时长。证据可分为医生核查和患者解释两种视图：会前准备，会中按需展开。版权可按实际需要处理，先采用原创事实概述、合规开放内容和原文跳转；原图原表、指南嵌入、全文 RAG 及患者报告分发，则分别确认授权范围。</p>
+<h2>1. 当前流程中，哪些前提需要验证</h2>
+<p>目前已知，单次 MDT 约 15–20 分钟，患者参加，一个号 500 元。各环节还没分别计时，也不清楚医院已有的文献和指南订阅。需要查清这两件事，才能确定先改哪个环节、需要购买哪些授权。</p>
+<p><strong>会前阅读和评论可能缩短会议，但新增的会前工作、审核和返工也要计时，才能判断总劳动是否减少。</strong> 向患者解释、澄清目标和回答疑问，本身就是这类 MDT 的服务内容，需要单独评价质量。仅凭收费和会议时长，也算不出新增收入：能否多接诊，还取决于专家排班、预约量、场地和后续执行能力。</p>
+<p>本报告回答三个问题：</p>
+<ol>
+<li>已有哪些可核实的 AI 或数字化 MDT 实例，证明了哪些收益？</li>
+<li>你们的流程中，先增加哪些功能；Evidence 在会前、会中如何展示？</li>
+<li>院内医生与患者可见时，哪些内容可以先用，哪些需要另外授权？</li>
+</ol>
+<h2>2. 检索范围与证据强度</h2>
+<p>本次查阅了 PubMed/PMC、Europe PMC、原始研究全文、国内应用报道，以及国家版权局、Creative Commons、PMC、NCCN 和 Elsevier 的官方政策。真实流程研究、模拟研究、技术验证、反例和授权政策分别核对，具体数字以可读取的原文为准。部分检索接口超时或限制访问，已用能够获取的官方全文补查。本次检索并非穷尽性系统综述。</p>
+<div class="table-wrap"><table><thead><tr><th>来源类型</th><th>能支持什么</th><th>不能自动支持什么</th></tr></thead><tbody>
+<tr><td>真实医院前瞻观察或前后比较</td><td>在特定流程下的耗时、质量变化</td><td>AI 独立贡献、因果关系、跨院复制效果</td></tr>
+<tr><td>医生使用合成病例的模拟研究</td><td>摘要工具的可用性、准备任务节时信号</td><td>患者照片上传后的真实全流程净收益</td></tr>
+<tr><td>真实临床文本抽取验证</td><td>特定字段或时间线的提取能力</td><td>手机 OCR、临床建议安全性、MDT 节时</td></tr>
+<tr><td>医院团队或媒体应用报道</td><td>产品存在、使用方式与规模线索</td><td>独立临床效果、持续付费、节时幅度</td></tr>
+<tr><td>法律与权利方条款</td><td>法定例外、公开许可及授权路径</td><td>未取得的医院合同究竟覆盖哪些权利</td></tr>
+</tbody></table></div>
+<p>本次没有检得直接对应“患者付费且在场、15–20 分钟乳腺 MDT”的 AI 全流程净节时对照研究。</p>
+<h2>3. 最值得参考的实例：收益出现在哪一段</h2>
+<div class="table-wrap"><table><thead><tr><th>实例</th><th>已核实结果</th><th>你们值得借鉴什么</th><th>外推限制</th></tr></thead><tbody>
+<tr><td><strong>Roche navify 的 LLM 摘要研究</strong>，2026</td><td>26 名肿瘤科医生处理合成乳腺癌病例，摘要准备平均从 <strong>8 分 47 秒降到 6 分 55 秒</strong>；完整性提高，正确性、简洁性差异不显著 [<a href="#ref-1">1</a>]</td><td>医生从起草转为审校；摘要可编辑；每个要点可回到原文支撑位置</td><td>模拟病例；摘要预先生成；未包含患者上传、补资料、真实复核与患者沟通</td></tr>
+<tr><td><strong>台湾土城医院 navify MDT</strong>，2025 发表</td><td>377 例混合癌种，会中讨论均值 <strong>10.16→8.00 分钟</strong>，MDT 意见录入 EMR <strong>8.61→2.02 分钟</strong> [<a href="#ref-2">2</a>]</td><td>病例、关键影像、讨论意见同屏；结论结构化后直接形成记录</td><td>数字平台与流程改造，不能归为大模型效果；乳腺仅 41 例，无独立亚组结果；非患者个体随机</td></tr>
+<tr><td><strong>Roswell Park 乳腺多学科会议</strong>，2025</td><td>平台前 39 例、后 47 例；质量评分与共识率提高，但每例总评议中位数 <strong>12→13 分钟，无显著节时</strong> [<a href="#ref-3">3</a>]</td><td>将“本次要解决的问题”单列；同时评价讨论质量和时长</td><td>单中心前后比较；后台病例会议；未显示治疗等待时间缩短</td></tr>
+<tr><td><strong>瑞金 MDT4BC</strong>，2024 报道</td><td>团队报道依托乳腺癌专病数据库、机器学习和循证匹配，已服务 17,000 余患者 [<a href="#ref-4">4</a>]</td><td>专病数据、规则、循证和 MDT 流程连接；对接既有科室数据库</td><td>报道口径，无节时对照；不能当作新一代 LLM 多智能体的有效性证明</td></tr>
+</tbody></table></div>
+<p>这些实例支持试用资料汇总、可追溯摘要和自动整理会后记录，但还不足以支持“会上只看评论、直接给结论”。Roswell 的乳腺真实流程研究尤其提醒我们：信息更完整可能改善讨论质量，也可能让必要的讨论保持原有时长，甚至更长。[<a href="#ref-1">1</a>、<a href="#ref-2">2</a>、<a href="#ref-3">3</a>]</p>
+<p>台湾研究还有一个容易误用的数字：论文报告全流程减少 35.37%，但其表 2 脚注与图 3 说明，总时间分析仅包含进入第二次讨论的 69 对 38 例。不能写成“377 例患者均节省 35%”，更不能套成你们患者在场的门诊时长。[<a href="#ref-2">2</a>]</p>
+<p>上述主要 Roche 平台研究均有厂商资助或作者利益关系。判断结果时，也要考虑这些因素，以及单中心、模拟设计等限制。[<a href="#ref-1">1</a>、<a href="#ref-2">2</a>、<a href="#ref-3">3</a>]</p>
+<h2>4. 对你们现有流程，优先增加的六项功能</h2>
+<h3>4.1 上传后先做资料检查，再生成会诊摘要</h3>
+<p>患者按照现有视频和步骤说明上传时，用清单逐份检查材料类型、日期、清晰度、缺页和疑似重复情况。只提醒补充本次会诊确实需要的材料。初诊、术后辅助治疗、复发转移等问题，分别使用相应清单。</p>
+<p>乳腺肿瘤需要重点核对病理部位和日期、ER/PR/HER2 及必要的补充检测、淋巴结、分期、治疗经过和重要毒性反应。原发灶与转移灶、不同时间点的结果，可能确实不同。应把部位、时间和出处并列显示，交由医生判断，不能自动用一个“最新值”覆盖其他结果。</p>
+<p>真实乳腺病理抽取研究中，90 份报告的 6,651 个标注字段，正确提取召回率为 61.8%–87.7%；该研究使用病理文本，还没有覆盖患者手机照片的 OCR 误差。[<a href="#ref-5">5</a>] 因此，应先帮助医护快速找到并核对关键事实，模型填好的字段仍需确认。</p>
+<h3>4.2 一页病例摘要，与原件联动</h3>
+<p>第一页固定显示本次 MDT 要解决的问题、疾病状态、病程时间线、决定方案所需的关键字段、患者目标与限制，以及待补充或有冲突的资料。点击关键字段，应能看到原件的对应页和位置，并知道是否已经人工确认。</p>
+<p>例如，点击“HER2 结果”，就能看到病理报告、取材部位、报告日期和原文位置；点击“既往化疗”，就能看到方案、起止日期、疗效及相关记录。医生不应为了核实一句摘要，再翻十张照片。[<a href="#ref-1">1</a>、<a href="#ref-5">5</a>]</p>
+<h3>4.3 会前评论围绕明确问题组织</h3>
+<p>会前评论可以固定回答几件事：</p>
+<ul>
+<li>我确认的关键事实，及需补充或纠正的地方。</li>
+<li>本次需要 MDT 决定的问题。</li>
+<li>倾向的方案及条件，支撑证据。</li>
+<li>存在的分歧、替代方案和未决问题。</li>
+</ul>
+<p>会前汇总时，分开列出已确认的事实、仍缺的材料和待讨论的分歧。病例原件更新后，应提醒医生重新核对相关评论及证据是否仍适用。不同意见可能来自证据、对事实的解释、专科侧重或患者偏好。系统应保留分歧和理由，不能按评论多少自动生成最终共识。</p>
+<h3>4.4 会中由主持人确认问题，按需调证据</h3>
+<p>会议开始时，先确认患者身份、本次目标和会前材料是否有变化，再讨论尚未解决的问题。需要时打开证据卡、关键病理或影像。这样可能减少重复复述，同时保留必要的专科判断和患者沟通。</p>
+<p>语音识别可以提示可能相关的研究或指南，先显示在操作员或医生的侧栏，确认后再投屏。如果研究简称没有识别清楚、患者条件不匹配，或只找到会议摘要，都应明确说明。</p>
+<h3>4.5 会中记录形成“决定与行动”，保留确认环节</h3>
+<p>AI 可先草拟记录，会议结束前由医生确认。记录应包括已达成的结论及其成立条件、仍需检查或会诊的事项、下一步由谁负责及何时完成、患者偏好、待回答的问题，以及何时需要再次 MDT。</p>
+<p>记录要区分“建议进一步检查”和“已决定实施某方案”。实时转写中的否定、剂量、药名和条件句须经核对，不能让转写错误进入最终医嘱。与让 AI 自主决定方案相比，先验证它能否减少意见录入工作更有现成研究支持。[<a href="#ref-2">2</a>]</p>
+<h3>4.6 两份报告从同一确认结果生成</h3>
+<div class="table-wrap"><table><thead><tr><th>医生报告</th><th>患者报告</th></tr></thead><tbody>
+<tr><td>关键病史及来源、必要的讨论要点、最终共识、保留意见、证据、待办与责任人</td><td>经审核的病史摘要、结论、选择理由、主要替代方案与不确定性、下一步安排</td></tr>
+<tr><td>保留专业术语与详细依据，便于追溯</td><td>使用可理解的语言，说明需要做什么及何时联系医院</td></tr>
+</tbody></table></div>
+<p>患者版可以不包含逐字讨论，但<strong>会影响患者选择的重要风险、替代方案和未决条件仍应保留</strong>。两份报告应使用同一版本、经确认的事实和结论，避免各自生成后出现矛盾。原文截图和指南图表能否放入报告，还要看是否获得相应的导出授权。</p>
+<h2>5. Evidence 如何展示：围绕决定组织，而不是围绕文献堆积</h2>
+<h3>5.1 会前准备证据，会中按问题展开</h3>
+<div class="table-wrap"><table><thead><tr><th>时点</th><th>默认显示</th><th>需要时展开</th></tr></thead><tbody>
+<tr><td>会前</td><td>每个临床问题的核心证据卡；患者匹配项、缺项；医生评论</td><td>原始研究细节、现行指南定位、不同研究或版本的冲突</td></tr>
+<tr><td>会中医生核查</td><td>当前问题、方案、最关键结果与适用条件</td><td>原文定位、原图或表（有权使用时）、完整纳排条件、反方证据</td></tr>
+<tr><td>会中患者解释</td><td>可选方案、绝对获益与主要伤害、适用性、不确定性</td><td>患者关心的详细信息，由医生解释</td></tr>
+<tr><td>会后</td><td>支撑最终结论的证据、日期与版本快照</td><td>授权范围内的来源链接；后续更新提示</td></tr>
+</tbody></table></div>
+<p>经常用到的证据，建议会前就核对好，会中优先查看这些内容，现场检索作为补充。完整指南 PDF、复杂森林图和较长的 AI 回答，在需要时再打开；主屏始终显示当前问题和关键结论。</p>
+<p>界面顶栏可固定显示当前病例和本次要决定的问题；左侧显示病程时间线和关键字段，中间显示备选方案、专科意见和未解决的分歧，右侧显示支持当前判断的证据卡。点击卡片可查看原文对应位置。由医生主动切换到患者解释视图，说明选项、获益、风险和下一步，未经确认的检索内容不自动投屏。</p>
+<h3>5.2 一张医生证据卡，至少回答八件事</h3>
+<ol>
+<li><strong>支持什么主张</strong>：例如“在某一特定人群中，增加某项治疗是否有获益”。</li>
+<li><strong>研究对象和对照</strong>：分期、分型、既往治疗、关键入排条件，比较的具体方案。</li>
+<li><strong>主要结果</strong>：终点、时间范围、绝对值；必要时附 HR/RR、置信区间。</li>
+<li><strong>主要伤害和负担</strong>：有数据时列严重毒性、停药或其他重要结果；未报告就标明。</li>
+<li><strong>与当前患者的关系</strong>：已匹配、未匹配、尚缺信息；每项指向病例字段。</li>
+<li><strong>证据局限和反方</strong>：是否亚组、是否成熟、是否与另一项研究或指南不一致。</li>
+<li><strong>来源与版本</strong>：试验名、发表版本、日期、DOI/PMID、原文定位、核查人与日期。</li>
+<li><strong>当前使用状态</strong>：原始研究结论、指南推荐状态、中国批准与可及性分别列明。</li>
+</ol>
+<p>模型自报“置信度 95%”，不能代替这些信息。应分别说明证据来自随机试验、回顾研究还是专家共识，与患者条件有多匹配，以及指南推荐强度如何，不宜合成一个含义不明的总分。</p>
+<p>有研究在乳腺癌治疗建议中发现，引用问题达到 25%–28%，主要是“主题相关、上下文不适用”。因此，核对 Evidence 时，既要确认文献真实存在，也要检查它是否支持当前判断、是否适用于患者、版本是否合适。[<a href="#ref-6">6</a>]</p>
+<h3>5.3 用 RxPONDER 演示“同一篇研究，不同患者分支”</h3>
+<p>以下采用已核对的 2021 年原始发表数据，展示卡片应有的信息，不代表任何当前患者的治疗建议。[<a href="#ref-7">7</a>]</p>
+<p><strong>临床问题：</strong> 对 HR 阳性、HER2 阴性，术后无远处转移、1–3 个阳性腋窝淋巴结、21 基因复发评分 0–25 的患者，加化疗是否有获益？</p>
+<div class="table-wrap"><table><thead><tr><th>预设绝经分层</th><th>单独内分泌治疗的 5 年 IDFS</th><th>化疗＋内分泌治疗的 5 年 IDFS</th><th>HR，95% CI</th><th>可据此概述的结果</th></tr></thead><tbody>
+<tr><td>绝经后</td><td>91.9%</td><td>91.3%</td><td>1.02，0.82–1.26</td><td>此分析未观察到加化疗的显著 IDFS 获益</td></tr>
+<tr><td>绝经前</td><td>89.0%</td><td>93.9%</td><td>0.60，0.43–0.83</td><td>加化疗组 5 年 IDFS 高 4.9 个百分点</td></tr>
+</tbody></table></div>
+<p><strong>适用性提示：</strong> 系统必须先核实绝经状态、淋巴结数、复发评分、疾病阶段。缺少这些资料时，应显示“适用性待核实”。评分大于 25 或阳性淋巴结达到 4 个及以上，不能直接套用该研究的人群结论。</p>
+<p><strong>结果解释：</strong> IDFS 是无浸润性疾病生存，事件包括侵袭性复发、新发原发肿瘤或死亡，不是总生存；HR 0.60 不能说成“生存率提高 40%”。绝经后差异不显著，也不等于该研究已证明两种疗法等效。本研究没有回答加强卵巢抑制是否可以替代化疗。正式使用还须补查当前指南和后续证据。[<a href="#ref-7">7</a>]</p>
+<p>这张卡片让医生在查看研究结果时，也能看到必须核实的患者条件。</p>
+<h3>5.4 患者视图：给出同一时间范围内的绝对获益和伤害</h3>
+<p>向患者解释时，优先说清楚：在相同时间范围内，每 100 人中大约多少人会发生某种结果。可配上原创图示，并说明数据对当前患者有多适用。比较获益和伤害时使用相同分母，也说明不确定性。如果没有可用的绝对风险数据，就不能直接把 HR 换算成个人获益。</p>
+<p>NICE 的共同决策指南具体建议：使用绝对风险、自然频数、相同分母和明确时间范围，可结合图示，同时呈现正向与负向结果。[<a href="#ref-8">8</a>] 这些是沟通方法依据，并非中国诊疗规范，也没有直接证明某个 AI MDT 界面能缩短会议。</p>
+<p>会议结束时，可以请患者用自己的话说一遍下一步安排，检查是否解释清楚。除了会议时长，也要看患者是否理解、重要问题是否得到回答。</p>
+<h3>5.5 证据后台：按试验、版本和主张管理</h3>
+<p>把同一试验的初次发表、中期分析、最终分析和长期随访放在同一条目下，保留各自日期、版本、终点及数据成熟度。多篇论文来自同一试验，不能算作多项独立证据。每次 MDT 都保留当时使用的版本，后续更新不覆盖既往报告。</p>
+<p>Living-OEP 的乳腺癌试点值得参考这类组织方法：按试验聚合多次发表、保留历史版本、交叉核对指南与监管信息、人工监督抽取。[<a href="#ref-9">9</a>] 不过，其“95.9% 节时”比较的是 AI 部分与估算的人工速度，没有计入逐条人工质控，不能当作 MDT 的节时结果。</p>
+<h2>6. 需要购买版权吗：按内容和动作分别判断</h2>
+<p><strong>不必先买全套版权才能做 Evidence；院内使用也不能统一视为免授权。</strong> 医生查阅、系统复制处理、共享上屏、录屏和患者下载，需要分别确认许可范围。是否另外付费，要看法定例外、开放许可证和医院已有合同。[<a href="#ref-10">10</a>、<a href="#ref-11">11</a>、<a href="#ref-12">12</a>、<a href="#ref-13">13</a>、<a href="#ref-14">14</a>、<a href="#ref-15">15</a>、<a href="#ref-16">16</a>、<a href="#ref-17">17</a>、<a href="#ref-18">18</a>]</p>
+<h3>6.1 各种展示方式的实际边界</h3>
+<div class="table-wrap"><table><thead><tr><th>拟做的功能</th><th>初步判断</th><th>你们的实施方式</th></tr></thead><tbody>
+<tr><td>论文题名、作者、年份、DOI/PMID及合法原文跳转</td><td>通常可作为起点；须查特定站点要求，不绕过付费墙</td><td>普通论文优先 DOI/PubMed；特殊来源单独核对</td></tr>
+<tr><td>自己概括研究人群、对照、结果与局限，制作原创比较表</td><td>相比复制原作表达更易实施；获取数据仍须合法</td><td>医生核验后形成原创事实概述，保留出处；避免逐段改写全文或描摹原表</td></tr>
+<tr><td>必要的少量原文短引</td><td>可能适用《著作权法》第 24 条的适当引用，须满足具体条件</td><td>标作者和作品、限制必要范围；没有通用的“少于多少字即可”规则</td></tr>
+<tr><td>原图、原表、森林图、K–M 曲线截图</td><td>受保护表达通常须有许可或适用法定例外</td><td>使用覆盖该用途的开放许可，或按篇/图申请授权</td></tr>
+<tr><td>将摘要逐句翻译、把指南流程图或推荐表嵌入系统</td><td>涉及原有表达、翻译或产品集成，不能按“事实摘要”概括</td><td>查相应条款，必要时另谈内容许可</td></tr>
+<tr><td>全文缓存、切片、向量化与 RAG</td><td>另涉及复制、自动获取、AI 处理及合同限制</td><td>使用明确允许这些动作的内容或 API；“不训练”不自动获得许可</td></tr>
+<tr><td>医生共享屏幕给参会患者看</td><td>共享展示范围未必等于个人阅读范围</td><td>确认患者、家属及远程参会者是否被许可覆盖</td></tr>
+<tr><td>把原图或原文放入患者报告、录屏或回放</td><td>增加复制、留存与分发动作</td><td>另查导出/录制权限；第一版患者报告可先只保留医生原创解释和必要出处</td></tr>
+</tbody></table></div>
+<p>《著作权法》第 24 条允许符合条件的适当引用；其中教学科研例外具有具体用途和接收对象条件。常规临床 MDT 并不当然属于课堂教学或科学研究。第 29 条同时规定，合同未明确许可的权利，不能默认已经获得。[<a href="#ref-10">10</a>]</p>
+<h3>6.2 开放获取、CC BY、NC、ND 不能混用</h3>
+<ul>
+<li><strong>CC BY 4.0：</strong> 允许按条款复制、改编及商业使用；须适当署名、链接许可、说明改动。仍检查原文图注中的第三方独立版权。[<a href="#ref-11">11</a>]</li>
+<li><strong>CC BY-NC：</strong> 限非商业用途；不能仅凭“公立医院”判断。收费 MDT 的具体用途需要分析，后续向多院销售软件更不能自行按 NC 使用。[<a href="#ref-12">12</a>]</li>
+<li><strong>CC BY-ND：</strong> 按条款可分享未经改编的材料；翻译属于改编的情形，分享翻译或改编图需另外核权。[<a href="#ref-13">13</a>]</li>
+<li><strong>PMC/OA：</strong> 免费可读不代表任意复用。PMC 明确提醒，文章及其中第三方照片、插图可能仍受版权保护。[<a href="#ref-14">14</a>]</li>
+</ul>
+<p>从事实数值创作原创图表，与复制原图不同。Elsevier 官方政策也认可从原先并非图表形式的事实数据制作原创图表通常可不另申请许可，但应注明来源；这不能外推为把整张原图换颜色或描一遍即可免费复用。[<a href="#ref-18">18</a>]</p>
+<h3>6.3 NCCN 需要单独处理，普通医生账号不覆盖 AI 集成</h3>
+<p>截至核查日，NCCN 的公开 EULA 允许临床医生查阅内容支持患者诊疗，同时对复制、处理、AI 输入和商业使用另有限制。第 3(A) 条的 AI 限制不只针对模型训练；“只做检索增强、不训练”仍不足以证明已有许可。[<a href="#ref-15">15</a>]</p>
+<p>如果要自动读取 NCCN 指南、生成带指南路径的推荐、向参会者显示内容或导出报告，应确认是否已有单独的书面许可。NCCN 提供 HIT 内容许可和开发者授权渠道。[<a href="#ref-16">16</a>、<a href="#ref-17">17</a>] 不一定需要整套购买，可以按具体方案询问内容范围、允许用途和报价。</p>
+<p>NCCN 还公布了针对首页链接与深链的区别要求。这是权利方的站点/许可政策，不能概括成“中国法律规定所有普通链接都必须买版权”。[<a href="#ref-19">19</a>]</p>
+<p>本次未取得 CSCO、ESMO 针对这一集成方式的完整实质条款，不能直接套用 NCCN 的规则。即使医院已有数据库阅读订阅，也要查合同是否允许共享显示、AI 处理和患者导出；能打开全文，不代表这些用途都已获准。</p>
+<h3>6.4 推荐的授权采购顺序</h3>
+<p>先查医院已有合同允许哪些用途。第一版优先使用原创证据卡、合规开放内容和合法来源跳转，必要时由人核对。记录实际使用频率，再为经常用到且不可替代的指南路径、原图原表或内容接口谈许可。</p>
+<p>询价时，给权利方看一张实际准备展示的卡片和完整使用流程，请其书面确认以下范围：</p>
+<div class="table-wrap"><table><thead><tr><th>合同项</th><th>必须说清的范围</th></tr></thead><tbody>
+<tr><td>内容</td><td>哪版指南、章节、期刊年份、全文/图表，是否含第三方权利</td></tr>
+<tr><td>接收者</td><td>单家医院、医生、参会患者、家属、远程参会者</td></tr>
+<tr><td>使用动作</td><td>检索、缓存、RAG、生成摘要/翻译、会中上屏、录制、患者 PDF 与打印</td></tr>
+<tr><td>处理主体</td><td>院内部署、供应商服务器、第三方模型 API，是否允许向处理方提供内容</td></tr>
+<tr><td>更新与留档</td><td>新版同步、旧版追溯、合同终止后历史报告及患者下载的保留权</td></tr>
+<tr><td>计费</td><td>按院、账号、并发、调用或内容，是否有最低采购及质量审核要求</td></tr>
+</tbody></table></div>
+<p>本次未查到适用于该医院场景的统一公开报价，因此不估计版权费用。如果院方已有书面合同覆盖上述用途，就无需重复购买；如果专家判断确实离不开某些原图，购买少量常用内容的授权可能更划算。</p>
+<h2>7. 如何试点，才能判断真的提效</h2>
+<h3>7.1 先拆开现有的 15–20 分钟</h3>
+<p>连续记录有代表性的病例，分别计时：资料准备与补件、医生会前阅读及评论、现场病例梳理、方案讨论与查证、患者解释与问答、会后报告审核及返工。同时标明首诊或复发、资料完整程度和病例复杂度。</p>
+<p><strong>核心指标是所有医生的总人分钟，同时单列护士/协调员和患者负担。</strong> 四位医生共同开会 1 分钟，就是 4 个医生人分钟；异步评论和会后审核也要计入。只看会议时长，可能看不出工作被转移到了哪里。</p>
+<h3>7.2 第一阶段的功能范围</h3>
+<ol>
+<li>资料完整性与冲突提示；关键字段与原件联动。</li>
+<li>一页病例摘要；本次问题、会前意见与分歧汇总。</li>
+<li>少量高频问题的经医生核验的证据卡；会中按需展开。</li>
+<li>从确认结论生成医生/患者报告和下一步待办。</li>
+</ol>
+<p>先选有代表性、经常遇到的临床问题，不必一次覆盖全部乳腺肿瘤。也要与统一上传模板、由协调员准备资料、使用普通数字化工作台的流程比较，看看 AI 额外省了哪些工作。</p>
+<h3>7.3 验收要同时看时间、质量与负担</h3>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>建议记录方式</th></tr></thead><tbody>
+<tr><td>医生总劳动</td><td>各医生会前＋会中＋会后人分钟，含纠错与返工</td></tr>
+<tr><td>资料质量</td><td>影响决策的字段错漏、补件次数、因信息缺失无法下结论的比例</td></tr>
+<tr><td>Evidence 质量</td><td>引用真实性、主张支持性、患者适用性、版本正确性分别抽检</td></tr>
+<tr><td>报告质量</td><td>重大修改、前后不一致、遗漏条件或待办、签署耗时</td></tr>
+<tr><td>患者体验</td><td>是否理解选择理由及下一步；重要问题是否被回答；上传失败或额外求助</td></tr>
+<tr><td>工作转移</td><td>护士与协调员新增工作量、医生异步评论量、患者补材料负担</td></tr>
+</tbody></table></div>
+<p>可以先连续试用数周，按病例复杂度比较流程表现，积累足够病例后再确定正式验证方案。小规模试点能发现流程问题，但即使没有出现严重错误，也不能据此宣称安全性已得到证明。</p>
+<h2>8. 当前建议最可能错在哪里，什么会推翻它</h2>
+<p>目前建议先改善资料质量，让摘要能够回查原件，整理好分歧，并减少重复记录。Evidence 会前准备，会中按需展开，分别供医生核查和向患者解释。授权则按实际使用的内容和方式采购。</p>
+<p>最可能出错的三个环节是：</p>
+<ol>
+<li><strong>瓶颈判断错误。</strong> 如果计时发现，大部分时间用于必要的患者解释和复杂决策，整理病历能省下的会议时间可能很少。这时应转向改善资料质量、解释一致性和会后执行。</li>
+<li><strong>审核与异步工作抵消收益。</strong> 如果跨院照片质量差、评论过多、摘要需要大量修改，总人时可能增加。这时应缩小自动化范围，改进上传方式和模板，或改由协调员主导准备工作。</li>
+<li><strong>授权假设不符实际。</strong> 如果医院已有覆盖 AI、共享展示和患者导出的合同，可以直接利用；如果高频临床判断必须依赖原图原表，付费内容集成可能优于原创摘要加跳转。</li>
+</ol>
+<p><strong>最强反方证据</strong>是实际乳腺 MDT 中质量改善而会议没有变短的研究；最强替代方案则是规范化资料清单、专科协调员与普通数字化 MDT 平台。[<a href="#ref-3">3</a>] 只有与这些方案比较，才能看出 AI 的额外价值。</p>
+<p>如果本院对照显示，病例复杂度可比时，计入复核后的医生总人时仍持续减少，关键错漏不增加，患者理解程度不下降，就更有依据判断系统实现了净提效。如果会议变短，总劳动却增加，就不应再按净提效宣传。取得覆盖具体内容和使用方式的书面授权后，也应按合同更新本报告的版权判断。</p>
+<h2>9. 对三个问题的回答</h2>
+<p><strong>已有值得借鉴的实例，但应借鉴具体工作环节。</strong> LLM 摘要的直接节时证据来自模拟准备任务。真实医院数字 MDT 的改善主要见于资料整合、讨论和记录；乳腺研究也有质量提高却未显著节时的反例。你们可以先验证：会前补齐资料、摘要可回查原件、提前列清问题，以及确认结论后直接形成记录，能否减少总工作量。</p>
+<p><strong>Evidence 宜按“临床问题—主张—研究结果—患者适用性—来源版本”展示。</strong> 会前准备并核对证据，会中有分歧时再查看。医生能查细节，患者能理解绝对获益、风险和不确定性。重要证据和结论要随病例保留版本，不能只留下一个会随搜索结果变化的答案。</p>
+<p><strong>是否买版权取决于所用内容和动作。</strong> 第一版可以先用原创事实概述、合规开放内容和合法来源跳转。原图原表、指南路径、全文 AI 处理、共享显示和患者下载，分别确认授权范围。先查院方已有合同，再为经常需要的内容谈许可；订阅情况和使用清单还不清楚时，不宜先买整套内容包。</p></div></details>
+  </section>
+  <div class="print-note">打印保留当前选中的证据分层与视图，并展开完整报告和全部来源。</div>
+  <footer class="foot"><span>AI MDT · 乳腺肿瘤提效与 Evidence 展示调研 / 核查于 2026.12.03</span><a class="to-top" href="#overview">回到顶部 ↑</a></footer>
+</main>
+<script>
+'use strict';
+
+function prefersLessMotion(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function smoothLayout(element,change){
+  element.getAnimations().forEach(animation=>animation.cancel());
+  const previousHeight=element.getBoundingClientRect().height;
+  change();
+  const nextHeight=element.getBoundingClientRect().height;
+  if(previousHeight>0&&Math.abs(previousHeight-nextHeight)>1&&!prefersLessMotion()&&element.animate){
+    element.animate([{height:previousHeight+'px'},{height:nextHeight+'px'}],{duration:240,easing:'ease-in-out'});
+  }
+}
+function setPanelContent(element,markup){smoothLayout(element,()=>{element.innerHTML=markup})}
+
+const steps=[
+{title:'资料完整后，再进入会诊准备',desc:'患者按现有视频引导上传时，用清单逐项检查。初诊、术后辅助治疗和复发转移，分别使用相应清单。',items:['检查清晰度、缺页、日期与重复材料。','提示本次决策需要的缺项，减少来回补件。','并列保留不同部位、不同时间的结果，由医生判断其中的差异。'],output:'形成“已收齐 / 待补 / 待核实”清单；不要把模型抽取值自动标为已确认。',proof:'真实病理文本抽取的正确提取召回率为 61.8%–87.7%，还未覆盖患者手机 OCR 误差。[5]'},
+{title:'一页摘要，点击就能回到原件',desc:'第一页列清本次问题、疾病状态、病程、关键字段、患者目标和待核实资料。',items:['点击 ER/PR/HER2 等字段，可查看原报告、取材部位和日期。','在治疗时间线上查看方案、起止时间、疗效及相关记录。','显示人工确认状态；资料更新时提示重新核对。'],output:'医生从重新整理改为审校；保留原件核查能力。',proof:'LLM 模拟准备研究支持让医生修改摘要、回查来源，但尚未证明真实全流程的净收益。[1]'},
+{title:'会前评论，围绕这次必须解决的问题',desc:'让评论回答几个固定问题，避免再写一遍长篇病史。',items:['确认关键事实，指出需纠正或补充的内容。','给出倾向方案、成立条件和支撑证据。','保留分歧、替代方案和未决问题。'],output:'汇总为“已确认事实 / 待补资料 / 未决分歧”，供主持人组织讨论。',proof:'不同意见可能来自证据、对事实的解释、专科侧重或患者偏好，不能按评论多少自动确定最终共识。'},
+{title:'会上聚焦分歧，按需调出证据',desc:'会议开始时确认患者身份、本次目标及材料是否有变化，再讨论尚未解决的问题。',items:['证据卡说明它支持哪项判断，以及患者需符合哪些条件。','需要时查看原文对应位置、病理或影像。','语音识别或新检索找到的内容，由医生确认后再投屏。'],output:'保持当前问题清楚可见，患者解释视图由医生主动切换。',proof:'文献真实存在，仍可能不适用于当前问题。一项乳腺癌研究报告引用问题达 25%–28%。[6]'},
+{title:'记录决定，也记录条件和下一步',desc:'实时转写先作为草稿，会议结束前交医生确认。',items:['区分“已决定”与“建议进一步检查”。','保留方案成立条件、保留意见和待确认事项。','每项待办写明责任人、时间，以及何时需要再次 MDT。'],output:'一份确认后的结论与行动清单，减少会后再次整理。',proof:'否定、药名、剂量和条件句都要复核。现有研究提示，可先验证系统是否减少了意见录入工作。[2]'},
+{title:'两份报告，共用同一确认结果',desc:'医生版便于回查依据和执行计划，患者版帮助理解结论、弄清下一步安排。',items:['两份报告使用相同的事实、结论、版本和医生确认状态。','患者版可省略逐字讨论，保留重要风险与替代方案。','能否导出原图、原文，要分别看授权范围。'],output:'避免两次独立生成造成事实和结论不一致。',proof:'医生可以查看某项内容，不代表已经获准将它放入患者 PDF、打印件或录屏中分发。'}
+];
+function citeText(text){return text.replace(/\[(\d+)\]/g,'<a href="#ref-$1">[$1]</a>')}
+function stepMarkup(index){const s=steps[index];return `<div><h3>${s.title}</h3><p>${s.desc}</p><ul class="bullet-list">${s.items.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="step-output"><div class="micro-label">预期产出</div><p class="step-deliverable">${s.output}</p><p>${citeText(s.proof)}</p></div>`;}
+function renderStep(index){setPanelContent(document.getElementById('step-detail'),stepMarkup(index));document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===index)))}
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>renderStep(Number(b.dataset.step))));renderStep(0);
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  const type=button.dataset.filter;let count=0;
+  smoothLayout(document.querySelector('.case-grid'),()=>{
+    document.querySelectorAll('.case').forEach(card=>{card.hidden=type!=='all'&&card.dataset.kind!==type;if(!card.hidden)count++});
+  });
+  document.querySelectorAll('[data-filter]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+  document.getElementById('filter-status').textContent=`显示 ${count} 个实例：${button.textContent}`;
+}));
+let view='doctor',cohort='post';
+const cohorts={post:{et:'91.9',cet:'91.3',hr:'1.02',ci:'0.82–1.26',p:'.89',title:'此分析未观察到加化疗的显著 IDFS 获益',note:'差异不显著不等于两种疗法已证明等效；本研究不是非劣设计。',patient:'在这项研究的绝经后人群中，加入化疗未观察到明显的 5 年 IDFS 获益。用于某位患者时，仍须核对完整条件和当前依据。',pe:92,pc:91},pre:{et:'89.0',cet:'93.9',hr:'0.60',ci:'0.43–0.83',p:'.002',title:'加化疗组的 5 年 IDFS 高 4.9 个百分点',note:'HR 0.60 不是生存率提高 40%。本研究没有检验加强卵巢抑制是否可替代化疗。',patient:'在这项研究的绝经前人群中，每 100 人里，加化疗组约多 5 人在 5 年时未发生研究定义的 IDFS 事件。这不保证某位患者也有同样获益。',pe:89,pc:94}};
+function people(n){return `<div class="people" aria-hidden="true">${Array.from({length:100},(_,i)=>`<span class="person${i<n?' good':''}"></span>`).join('')}</div>`}
+function evidenceMarkup(view,cohort){const c=cohorts[cohort],isDoctor=view==='doctor';return `<div class="question">HR+/HER2−、1–3 个阳性淋巴结、复发评分 0–25：加化疗是否有获益？</div><div class="population"><strong>研究范围：</strong>术后、无远处转移的女性；21 基因 Recurrence Score 0–25。当前查看<strong>${cohort==='post'?'绝经后':'绝经前'}预设分层</strong>。这些结果不能直接用来预测某位患者的获益。</div><div class="${isDoctor?'doctor-result':'patient-result'}"><div class="result-grid"><div class="result-card"><div class="label">单独内分泌治疗 · 5 年 IDFS</div><div class="value">${isDoctor?c.et+'%':'约 '+c.pe+' / 100'}</div>${isDoctor?'':people(c.pe)}<p>${isDoctor?'研究报告值':'每 100 人中约 '+c.pe+' 人未发生研究定义的 IDFS 事件'}</p></div><div class="result-card accent"><div class="label">化疗＋内分泌治疗 · 5 年 IDFS</div><div class="value">${isDoctor?c.cet+'%':'约 '+c.pc+' / 100'}</div>${isDoctor?'':people(c.pc)}<p>${isDoctor?'研究报告值':'每 100 人中约 '+c.pc+' 人未发生研究定义的 IDFS 事件'}</p></div></div>${isDoctor?'':'<div class="legend" style="margin-top:12px"><span><i></i>未发生该终点事件</span><span><i class="other"></i>发生该终点事件</span><span>100 格示意，四舍五入</span></div>'}<div class="result-note"><div><strong>${c.title}</strong><p>${isDoctor?`HR ${c.hr}，95% CI ${c.ci}；P=${c.p}。化疗组相对单独内分泌治疗组。`:c.patient}</p></div><div><strong>${isDoctor?'适用性必须核实':'还需要讨论的事'}</strong><p>${isDoctor?'绝经状态、淋巴结数、复发评分、疾病阶段。缺项时显示“适用性待核实”；RS>25 或 ≥4 个阳性淋巴结不能直接套用。':'化疗的主要不良反应、身体状况、个人偏好与实际可及性。这里未列出毒性数据，需要另行补充并解释。'}</p></div></div><div class="idfs"><strong>终点与边界：</strong>IDFS 为无浸润性疾病生存，事件包括侵袭性复发、新发原发肿瘤或死亡，不是总生存。${c.note} 当前展示 2021 年发表结果，正式诊疗须核对现行指南与后续证据。</div></div>`;}
+function renderEvidence(){document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));document.querySelectorAll('[data-cohort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cohort===cohort)));setPanelContent(document.getElementById('evidence-body'),evidenceMarkup(view,cohort))}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;renderEvidence()}));document.querySelectorAll('[data-cohort]').forEach(b=>b.addEventListener('click',()=>{cohort=b.dataset.cohort;renderEvidence()}));renderEvidence();
+const rights={summary:{badge:'可优先实施',title:'原创概述，保留出处',text:'从合法来源取得数据后，由医生用自己的语言概括研究人群、对照、结果和局限，制作原创比较表。逐段改写全文或照着原表重做，不能简单算作“事实摘要”。普通论文可优先通过 DOI/PubMed 跳转；特定网站的链接政策仍要另查。',ref:10},figure:{badge:'逐项核权',title:'原图原表属于内容复用',text:'森林图、K–M 曲线和指南图等截图，通常需要许可或适用法定例外。如果 CC BY 等许可已覆盖用途，可按条件使用，但仍要看图注是否另有第三方版权。从事实数据自行创作图表，与复制原图不同；仅换颜色或重描一遍，并不能自动解决版权问题。',ref:18},rag:{badge:'确认书面范围',title:'不训练，也要查 AI 处理权',text:'缓存全文、切片、向量化、RAG 和嵌入指南路径，涉及复制、自动获取、AI 处理及合同约定，阅读订阅不一定允许。NCCN 公开条款明确限制未经另行书面同意的 AI 输入和处理，可以通过 HIT 或开发者授权进一步洽谈。',ref:15},export:{badge:'分开确认',title:'能上屏，未必能导出',text:'患者 PDF、打印、录屏、远程共享和回放，可能扩大接收者、复制或持续分发范围，需查合同是否允许。第一版可先导出医生自己的解释和必要出处，原图、原文取得相应授权后再导出。',ref:10}};
+function rightsMarkup(key){const r=rights[key];return `<div><span class="badge">${r.badge}</span><h3>${r.title}</h3></div><p>${r.text} <a href="#ref-${r.ref}">查看依据 [${r.ref}]</a></p>`;}
+function renderRights(key){setPanelContent(document.getElementById('rights-result'),rightsMarkup(key));document.querySelectorAll('[data-rights]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rights===key)))}
+document.querySelectorAll('[data-rights]').forEach(b=>b.addEventListener('click',()=>renderRights(b.dataset.rights)));renderRights('summary');
+async function revealTarget(){
+  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+  const element=document.getElementById(id);if(!element)return;
+  if(id==='overview'){window.scrollTo({top:0,behavior:prefersLessMotion()?'instant':'smooth'});return;}
+  const ancestors=[];let parent=element.parentElement;
+  while(parent){if(parent.tagName==='DETAILS'){parent.open=true;ancestors.push(parent)}parent=parent.parentElement}
+  if(ancestors.length&&!prefersLessMotion())await Promise.all(ancestors.flatMap(detail=>detail.getAnimations({subtree:true})).map(animation=>animation.finished.catch(()=>{})));
+  element.scrollIntoView({block:'start',behavior:prefersLessMotion()?'instant':'smooth'});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)setTimeout(revealTarget,0)});window.addEventListener('hashchange',revealTarget);if(location.hash)revealTarget();
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))})},{rootMargin:'-10% 0px -70% 0px',threshold:0});document.querySelectorAll('main>section[id]').forEach(s=>observer.observe(s))}
+let printStates=[];window.addEventListener('beforeprint',()=>{printStates=Array.from(document.querySelectorAll('details'),d=>({d,open:d.open}));document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.case').forEach(c=>c.hidden=false)});window.addEventListener('afterprint',()=>{printStates.forEach(x=>x.d.open=x.open);const active=document.querySelector('[data-filter][aria-pressed="true"]');if(active)active.click()});document.getElementById('print-btn').addEventListener('click',()=>window.print());
+
+document.querySelectorAll('table').forEach(table=>{
+  const headings=Array.from(table.querySelectorAll('thead th'),cell=>cell.textContent.trim());
+  if(!headings.length)return;
+  table.classList.add('responsive-table');
+  table.querySelectorAll('tbody tr').forEach(row=>Array.from(row.cells).forEach((cell,index)=>{cell.dataset.label=headings[index]||''}));
+});
+document.querySelectorAll('.filter,.segmented,.workflow,.rights-tabs').forEach(group=>{
+  group.addEventListener('keydown',event=>{
+    const buttons=Array.from(group.querySelectorAll('button:not([disabled])'));
+    const index=buttons.indexOf(document.activeElement);if(index<0)return;
+    let target;
+    if(event.key==='ArrowRight')target=buttons[(index+1)%buttons.length];
+    if(event.key==='ArrowLeft')target=buttons[(index-1+buttons.length)%buttons.length];
+    if(event.key==='Home')target=buttons[0];
+    if(event.key==='End')target=buttons[buttons.length-1];
+    if(target){event.preventDefault();target.focus();target.click()}
+  });
+});
+const mobileToc=document.getElementById('mobile-toc');
+mobileToc.addEventListener('click',event=>{if(event.target.closest('a'))mobileToc.open=false});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobileToc.open){mobileToc.open=false;mobileToc.querySelector('summary').focus()}});
+document.addEventListener('click',event=>{if(mobileToc.open&&!mobileToc.contains(event.target))mobileToc.open=false});
+function reservePanelSpace(element,markups){
+  const width=element.getBoundingClientRect().width;if(!width)return;
+  const clone=element.cloneNode(false);clone.removeAttribute('id');clone.removeAttribute('aria-live');clone.setAttribute('aria-hidden','true');clone.inert=true;
+  clone.style.cssText=`position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:${width}px;height:auto!important;min-height:0!important;`;
+  document.body.appendChild(clone);let maximum=0;
+  for(const markup of markups){clone.innerHTML=markup;maximum=Math.max(maximum,clone.getBoundingClientRect().height)}
+  clone.remove();element.style.minHeight=Math.ceil(maximum)+'px';
+}
+let fitRequest=0;
+function fitPanels(){
+  if(window.matchMedia('print').matches)return;
+  reservePanelSpace(document.getElementById('step-detail'),steps.map((_,index)=>stepMarkup(index)));
+  reservePanelSpace(document.getElementById('rights-result'),Object.keys(rights).map(key=>rightsMarkup(key)));
+}
+function schedulePanelFit(){cancelAnimationFrame(fitRequest);fitRequest=requestAnimationFrame(fitPanels)}
+if('ResizeObserver' in window){
+  let lastWidth=-1;new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-lastWidth)>1){lastWidth=width;schedulePanelFit()}}).observe(document.querySelector('main'));
+}else{window.addEventListener('resize',schedulePanelFit)}
+window.addEventListener('afterprint',schedulePanelFit);
+schedulePanelFit();
+
+</script>
+</body>
+</html>
