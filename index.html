@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="乳腺肿瘤 AI MDT 的真实提效实例、Evidence 展示方案与中国大陆院内版权边界调研。">
+<meta name="description" content="乳腺肿瘤 AI MDT 模拟交互体验、真实提效实例、Evidence 展示方案与中国大陆院内版权边界调研。">
 <title>AI MDT · 提效与循证展示调研</title>
 <style>
 
@@ -868,19 +868,161 @@ td a { font-size:.875rem; }
   .evidence-shell { box-shadow:none; }
 }
 
+/* Interactive MDT demonstration. Reuses the page's semantic appearance tokens. */
+.demo-shell { background:var(--surface); border:1px solid var(--line); border-radius:28px; box-shadow:0 18px 64px var(--shadow-soft); overflow:clip; }
+.demo-toolbar { padding:22px 28px; display:flex; justify-content:space-between; align-items:center; gap:20px; border-bottom:1px solid var(--line); }
+.demo-brand { display:flex; gap:12px; align-items:center; min-width:0; }
+.demo-brand-icon { color:var(--accent); background:var(--accent-soft); width:44px; height:44px; border-radius:13px; display:grid; place-items:center; flex-shrink:0; }
+.demo-brand strong { display:block; font-size:1.0625rem; line-height:1.5; letter-spacing:-.025em; }
+.demo-brand small { display:block; color:var(--muted); font-size:.75rem; }
+.demo-toolbar-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.demo-case-picker { display:flex; align-items:center; gap:10px; font-size:.8125rem; }
+.demo-shell select { min-height:44px; max-width:100%; border:1px solid var(--line); border-radius:10px; background:var(--surface); padding:8px 30px 8px 12px; font:inherit; color:var(--ink); }
+.demo-shell button { font-size:.875rem; font-weight:550; line-height:1.6; }
+.demo-shell button:disabled { opacity:1; color:var(--muted); background:var(--control); }
+.demo-shell button:disabled:active { transform:none; }
+.demo-button { min-height:44px; padding:10px 17px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:inline-flex; justify-content:center; align-items:center; gap:8px; }
+.demo-button:hover:not(:disabled) { background:var(--paper); }
+.demo-button.primary { background:var(--button); color:var(--button-text); border-color:transparent; }
+.demo-button.primary:hover:not(:disabled) { filter:brightness(.94); background:var(--button); }
+.demo-button.quiet { background:transparent; color:var(--accent); border-color:transparent; }
+.demo-notice { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 28px; background:var(--accent-soft); font-size:.8125rem; }
+.demo-notice[hidden] { display:none; }
+.demo-layout { display:grid; grid-template-columns:190px minmax(0,1fr); }
+.demo-sidebar { background:var(--paper); padding:28px 18px; border-right:1px solid var(--line); }
+.demo-sidebar-label { font-size:.6875rem; color:var(--muted); letter-spacing:.05em; padding:0 12px; margin-bottom:16px; }
+.demo-stages { display:grid; gap:8px; }
+.demo-stages button { width:100%; min-height:60px; padding:12px; display:flex; align-items:center; gap:11px; text-align:left; border:1px solid transparent; border-radius:12px; background:transparent; color:var(--muted); }
+.demo-stages button:disabled { background:transparent; }
+.demo-stages button:not(:disabled):hover { background:var(--control); }
+.demo-stages button[aria-current=step] { background:var(--surface); color:var(--ink); border-color:var(--line); box-shadow:0 2px 8px var(--shadow-soft); }
+.demo-stage-number { display:grid; place-items:center; min-width:25px; height:25px; border:1px solid var(--line); border-radius:50%; font-size:.6875rem; font-variant-numeric:tabular-nums; }
+[aria-current=step] .demo-stage-number { color:var(--button-text); background:var(--button); border-color:transparent; }
+.demo-stages .demo-done .demo-stage-number { color:var(--positive); border-color:var(--positive); }
+.demo-stages .demo-done[aria-current=step] .demo-stage-number { color:var(--button-text); border-color:transparent; }
+.demo-progress { padding:28px 12px 0; font-size:.75rem; color:var(--muted); }
+.demo-progress progress { display:block; width:100%; height:5px; margin-top:12px; border:0; border-radius:20px; overflow:hidden; background:var(--control); accent-color:var(--accent); }
+.demo-progress progress::-webkit-progress-bar { background:var(--control); }
+.demo-progress progress::-webkit-progress-value { background:var(--accent); border-radius:20px; }
+.demo-progress progress::-moz-progress-bar { background:var(--accent); }
+.demo-panel { padding:32px; min-width:0; min-height:620px; scroll-margin-top:100px; }
+.demo-panel:focus,.demo-title:focus { outline:none; }
+.demo-title { font-size:1.625rem; line-height:1.5; margin:0 0 8px; letter-spacing:-.035em; }
+.demo-eyebrow { color:var(--accent); font-size:.75rem; font-weight:600; margin-bottom:8px; }
+.demo-lead { color:var(--muted); font-size:.875rem; line-height:1.85; margin-bottom:24px; }
+.demo-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; align-items:start; }
+.demo-card { border:1px solid var(--line); border-radius:18px; padding:22px; min-width:0; }
+.demo-card.soft { background:var(--paper); border-color:transparent; }
+.demo-card h4 { font-size:.9375rem; line-height:1.6; margin:0 0 14px; font-weight:650; letter-spacing:-.02em; }
+.demo-card p,.demo-card li { font-size:.8125rem; line-height:1.9; color:var(--muted); }
+.demo-card p:last-child { margin-bottom:0; }
+.demo-file-list { list-style:none; margin:0; padding:0; display:grid; }
+.demo-file-list li { display:flex; align-items:center; gap:12px; padding:15px 0; border-top:1px solid var(--line); }
+.demo-file-list li:first-child { padding-top:0; border-top:0; }
+.demo-file-icon { width:35px; min-width:35px; height:40px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; }
+.demo-file-list strong { display:block; color:var(--ink); font-size:.875rem; font-weight:550; }
+.demo-file-list small { display:block; font-size:.6875rem; color:var(--muted); }
+.demo-file-state { margin-left:auto; font-size:.75rem; color:var(--positive); flex-shrink:0; }
+.demo-file-state.wait { color:var(--warning); }
+.demo-callout { padding:14px 16px; background:var(--accent-soft); border-radius:12px; font-size:.8125rem; line-height:1.85; margin-top:18px; color:var(--ink); }
+.demo-callout.warning { background:var(--warning-soft); color:var(--warning); }
+.demo-shell details { border:0; margin:16px 0 0; background:transparent; }
+.demo-shell summary { min-height:44px; padding:8px 0; color:var(--accent); font-size:.8125rem; }
+.demo-shell details p { padding:0; }
+.demo-shell details::details-content { transition:none; }
+.demo-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-top:26px; padding-top:20px; border-top:1px solid var(--line); }
+.demo-footer p { font-size:.75rem; color:var(--muted); flex:1 1 180px; margin:0; }
+.demo-footer-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.demo-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 0 16px; gap:0 20px; }
+.demo-facts>div { padding:10px 0; border-bottom:1px solid var(--line); }
+.demo-facts dt { font-size:.6875rem; color:var(--muted); }
+.demo-facts dd { font-size:.9375rem; line-height:1.6; margin:4px 0 0; font-weight:550; }
+.demo-source-controls { display:flex; flex-wrap:wrap; gap:6px; }
+.demo-source-controls button { border:1px solid var(--line); background:var(--surface); color:var(--accent); border-radius:8px; padding:9px 12px; min-height:44px; font-size:.75rem; }
+.demo-source-controls button[aria-pressed=true] { background:var(--accent-soft); border-color:var(--accent); }
+.demo-source { margin-top:16px; font-size:.8125rem; line-height:1.9; }
+.demo-source strong { display:block; font-size:.875rem; margin-bottom:8px; }
+.demo-source blockquote { margin:0; color:var(--ink); padding-left:14px; border-left:2px solid var(--line); }
+.demo-check { min-height:44px; display:flex; align-items:flex-start; gap:10px; margin-top:20px; font-size:.8125rem; line-height:1.9; cursor:pointer; }
+.demo-shell input[type=checkbox],.demo-shell input[type=radio] { accent-color:var(--accent); width:19px; min-width:19px; height:19px; margin:5px 0 0; cursor:pointer; }
+.demo-shell :is(input,select):focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+.demo-comments { display:grid; gap:16px; }
+.demo-comment { padding:0 0 16px 15px; border-left:2px solid var(--line); }
+.demo-comment strong { display:block; font-size:.8125rem; margin-bottom:5px; }
+.demo-comment p { margin:0; font-size:.8125rem; line-height:1.85; color:var(--muted); }
+.demo-shell fieldset { padding:0; margin:0; border:0; min-width:0; }
+.demo-shell legend { font-size:.875rem; font-weight:600; margin-bottom:12px; }
+.demo-choice { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; cursor:pointer; font-size:.8125rem; line-height:1.85; }
+.demo-choice:has(input:checked) { background:var(--accent-soft); border-color:var(--accent); }
+.demo-agenda { margin-top:20px; }
+.demo-agenda ul { margin:0; padding-left:20px; }
+.demo-meeting-controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.demo-transcript { display:grid; gap:16px; min-height:200px; }
+.demo-transcript-empty { display:flex; flex-direction:column; justify-content:center; align-items:center; padding:18px; text-align:center; gap:12px; color:var(--muted); font-size:.8125rem; }
+.demo-transcript-empty svg { color:var(--accent); }
+.demo-transcript .demo-comment { padding-bottom:0; }
+.demo-transcript small { font-size:.6875rem; color:var(--muted); }
+.demo-card .segmented { display:flex; margin-bottom:18px; width:fit-content; }
+.demo-card .segmented button { font-size:.75rem; padding:7px 12px; flex:1; }
+.demo-evidence-result { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+.demo-evidence-result>div { border-bottom:2px solid var(--line); padding-bottom:12px; }
+.demo-evidence-result>div:last-child { border-color:var(--accent); }
+.demo-evidence-result small { display:block; font-size:.6875rem; line-height:1.8; color:var(--muted); }
+.demo-evidence-result strong { font-size:1.65rem; letter-spacing:-.04em; line-height:1.8; }
+.demo-evidence-source { display:block; font-size:.75rem; margin-top:14px; }
+.demo-match { display:flex; gap:8px; align-items:center; font-size:.75rem; margin-top:16px; color:var(--positive); }
+.demo-match svg { flex-shrink:0; }
+.demo-decision { margin-top:22px; }
+.demo-report-top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+.demo-report-top .segmented { display:flex; }
+.demo-report { max-width:680px; margin:0 auto; background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:28px; }
+.demo-report h4 { margin:0 0 8px; font-size:1.25rem; letter-spacing:-.025em; }
+.demo-report-meta { font-size:.75rem; color:var(--muted); padding-bottom:18px; border-bottom:1px solid var(--line); }
+.demo-report h5 { font-size:.875rem; margin:22px 0 7px; }
+.demo-report p,.demo-report li { font-size:.8125rem; line-height:1.9; }
+.demo-report ul { padding-left:20px; margin:0; }
+.demo-report .demo-stamp { font-size:.75rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; margin:24px 0 0; }
+.demo-disclosure { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; font-size:.75rem; color:var(--muted); padding:16px 28px; border-top:1px solid var(--line); }
+.demo-disclosure span { max-width:650px; }
+@media (max-width:1050px) { .demo-layout { grid-template-columns:160px minmax(0,1fr); } .demo-sidebar { padding:24px 12px; } .demo-panel { padding:26px; } .demo-grid { gap:16px; grid-template-columns:1fr; } }
+@media (max-width:760px) {
+  .demo-toolbar { padding:20px; flex-wrap:wrap; gap:16px; }
+  .demo-toolbar-actions { justify-content:space-between; width:100%; gap:6px; }
+  .demo-case-picker { flex:1; flex-wrap:wrap; gap:6px; min-width:0; }
+  .demo-case-picker select { width:100%; }
+  .demo-layout { grid-template-columns:1fr; }
+  .demo-sidebar { padding:16px; border-right:0; border-bottom:1px solid var(--line); }
+  .demo-sidebar-label { display:none; }
+  .demo-stages { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+  .demo-stages button { flex-direction:column; text-align:center; justify-content:center; gap:6px; font-size:.6875rem; padding:10px 2px; min-height:70px; }
+  .demo-stage-number { min-width:23px; height:23px; }
+  .demo-progress { display:flex; align-items:center; gap:14px; padding:16px 6px 0; font-size:.6875rem; }
+  .demo-progress progress { flex:1; width:auto; margin:0; }
+  .demo-progress span { flex-shrink:0; }
+  .demo-panel { min-height:0; padding:24px 20px; }
+  .demo-title { font-size:1.375rem; }
+  .demo-card { padding:18px; }
+  .demo-disclosure { padding:16px 20px; gap:8px; }
+  .demo-notice { padding:10px 20px; }
+  .demo-report { padding:22px 18px; }
+}
+@media (max-width:400px) { .demo-stages { grid-template-columns:repeat(auto-fit,minmax(3.5rem,1fr)); } .demo-footer-actions { width:100%; } .demo-footer-actions .primary { flex:1; } .demo-facts { grid-template-columns:1fr; } .demo-evidence-result { grid-template-columns:1fr; } }
+@media (prefers-contrast:more) { .demo-card.soft { border-color:var(--line); } .demo-stage-number { border-width:2px; } }
+@media print { #experience { display:none!important; } }
+
 </style>
 </head>
 <body>
 <a class="skip" href="#overview">跳至正文</a>
 <header class="site-header"><div class="header-inner">
 <a class="wordmark" href="#overview" aria-label="AI MDT 调研首页">AI MDT<small>研究札记</small></a>
-<nav class="desktop-nav" aria-label="报告章节"><a href="#cases">真实实例</a><a href="#workflow">流程提效</a><a href="#evidence">Evidence</a><a href="#rights">版权边界</a><a href="#sources">来源与全文</a></nav>
-<div class="header-tools"><details class="mobile-contents" id="mobile-toc"><summary>目录<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></summary><nav aria-label="章节目录"><a href="#overview" class="active">核心判断</a><a href="#cases">真实实例</a><a href="#workflow">流程提效</a><a href="#evidence">Evidence 展示</a><a href="#rights">版权与授权</a><a href="#pilot">如何验证</a><a href="#sources">来源与完整报告</a></nav></details><button class="print-control" id="print-btn" type="button" aria-label="打印或保存 PDF" title="打印或保存 PDF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM17 11h.01" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div>
+<nav class="desktop-nav" aria-label="报告章节"><a href="#experience">交互体验</a><a href="#cases">真实实例</a><a href="#workflow">流程提效</a><a href="#evidence">Evidence</a><a href="#rights">版权边界</a><a href="#sources">来源与全文</a></nav>
+<div class="header-tools"><details class="mobile-contents" id="mobile-toc"><summary>目录<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></summary><nav aria-label="章节目录"><a href="#overview" class="active">核心判断</a><a href="#experience">模拟体验</a><a href="#cases">真实实例</a><a href="#workflow">流程提效</a><a href="#evidence">Evidence 展示</a><a href="#rights">版权与授权</a><a href="#pilot">如何验证</a><a href="#sources">来源与完整报告</a></nav></details><button class="print-control" id="print-btn" type="button" aria-label="打印或保存 PDF" title="打印或保存 PDF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM17 11h.01" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div>
 </div></header>
 <main id="main">
   <section id="overview" aria-labelledby="hero-title">
     <div class="hero">
-      <div class="hero-copy"><div class="kicker">乳腺肿瘤 AI MDT 调研</div><h1 id="hero-title">把资料、分歧与证据<br><em>连进同一场讨论</em></h1><p class="hero-desc">从患者上传到医生审核，先整理好可核对原件的病例摘要，明确讨论问题，并附上判断依据。先减少重复整理和记录，再核对总耗时是否下降。</p><div class="hero-actions"><a class="primary-link" href="#evidence">查看 Evidence 示例<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="text-link" href="#cases">浏览研究实例 ↗</a></div><p class="report-meta">核查于 2026.12.03 · 中国大陆院内 · 患者参会</p></div>
+      <div class="hero-copy"><div class="kicker">乳腺肿瘤 AI MDT 调研</div><h1 id="hero-title">把资料、分歧与证据<br><em>连进同一场讨论</em></h1><p class="hero-desc">从患者上传到医生审核，先整理好可核对原件的病例摘要，明确讨论问题，并附上判断依据。先减少重复整理和记录，再核对总耗时是否下降。</p><div class="hero-actions"><a class="primary-link" href="#experience">体验 AI MDT<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="text-link" href="#evidence">查看 Evidence 示例 ↗</a></div><p class="report-meta">核查于 2026.12.03 · 中国大陆院内 · 患者参会</p></div>
       <div class="hero-aside"><div class="eyebrow">当前观摩到的会诊时长</div><div class="hero-time">15–20<small>分钟 / 例</small></div><p>患者参加，500 元 / 号。各环节还没分别计时，目前无法判断能缩短多少。</p></div>
     </div>
     <div class="callout overview-note"><strong>先计时，再判断提效</strong><span>会前评论可能只是把工作提前。各位医生会前阅读、异步评论、会上讨论和会后复核的人分钟要加在一起，同时检查患者沟通和共同决策的质量。</span></div>
@@ -889,6 +1031,24 @@ td a { font-size:.875rem; }
       <div class="metric"><div class="eyebrow">数字 MDT · 真实混合癌种</div><div class="metric-value">10.16 → 8.00</div><p>会中讨论均值，单位：分钟<a href="#ref-2">[2]</a></p></div>
       <div class="metric"><div class="eyebrow">真实乳腺 MDT · 重要反例</div><div class="metric-value neutral">无显著节时</div><p>质量提高，会议中位时长 12 → 13 分钟<a href="#ref-3">[3]</a></p></div>
     </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="demo-heading">
+    <div class="section-head"><div><h2 id="demo-heading">一次会诊，亲手走一遍。</h2><p class="section-intro">补齐一份资料，核对关键事实，把讨论变成可追溯的报告。用虚构病例体验 AI MDT 如何协助医生。</p></div><span class="badge gray">可操作的模拟体验</span></div>
+    <div class="demo-shell" id="mdt-demo">
+      <div class="demo-toolbar">
+        <div class="demo-brand"><span class="demo-brand-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h3M16 14v5M13.5 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>会诊工作台</strong><small>AI MDT · 交互演示</small></div></div>
+        <div class="demo-toolbar-actions"><label class="demo-case-picker" for="demo-case">虚构病例<select id="demo-case" aria-describedby="demo-case-hint"><option value="A">A · 62 岁 · 绝经后</option><option value="B">B · 42 岁 · 绝经前</option></select></label><button class="demo-button quiet" type="button" data-demo-action="reset">重新开始</button></div>
+      </div>
+      <div class="demo-notice" id="demo-notice" hidden><span id="demo-notice-text"></span><button class="demo-button quiet" type="button" data-demo-action="undo">撤销</button></div>
+      <div class="demo-layout">
+        <aside class="demo-sidebar" aria-label="模拟会诊进度"><div class="demo-sidebar-label">从资料到报告</div><div class="demo-stages" id="demo-stages" role="group" aria-label="体验步骤"></div><div class="demo-progress"><span id="demo-progress-label">已完成 0 / 5</span><progress id="demo-progress" max="5" value="0" aria-label="模拟流程完成进度"></progress></div></aside>
+        <div class="demo-panel" id="demo-panel"></div>
+      </div>
+      <div class="demo-disclosure"><span>仅使用预设虚构病例与对话，不上传病历、不录音、不调用真实 AI。模拟审核不产生医生签署。</span><span id="demo-case-hint">切换病例将重新开始，可撤销。</span></div>
+    </div>
+    <p class="sr-only" id="demo-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="callout">此模拟体验需要启用 JavaScript。下方调研正文仍可阅读。</p></noscript>
   </section>
 
   <section class="section" id="cases" aria-labelledby="cases-title">
@@ -1242,6 +1402,175 @@ if('ResizeObserver' in window){
 }else{window.addEventListener('resize',schedulePanelFit)}
 window.addEventListener('afterprint',schedulePanelFit);
 schedulePanelFit();
+
+
+// Local, deterministic simulation. No patient data, recording, network or AI calls.
+(() => {
+  const root=document.getElementById('mdt-demo');
+  if(!root)return;
+  const panel=document.getElementById('demo-panel');
+  const stageNames=['病例资料','摘要核对','会前意见','会中讨论','双份报告'];
+  const cases={A:{age:62,menopause:'绝经后',cohort:'post'},B:{age:42,menopause:'绝经前',cohort:'pre'}};
+  const concerns={toxicity:'担心化疗副作用，想了解可能获益与主要风险。',options:'想知道有哪些可选方案，以及为什么还需要进一步核实。'};
+  const decisions={followup:{title:'门诊复核后共同决定',doctor:'本次未确定是否加化疗。经治医生需核对现行指南、后续证据、身体状况及患者意愿，再与患者共同确定治疗方案。',patient:'今天还没有决定是否加化疗。医生会继续核对最新依据和您的身体状况，再与您一起比较方案、可能获益和风险。',task:'经治医生：下次门诊核对当前依据并解释可选方案；协调员：联系患者安排复诊。'},revisit:{title:'补充资料后再次讨论',doctor:'暂不形成是否加化疗的治疗决定。经治医生补充合并症、耐受性与患者偏好评估后，再次提交 MDT 讨论。',patient:'目前还需要补充身体状况和治疗意愿等信息。资料齐全后，医生会再次讨论，并向您说明建议和理由。',task:'经治医生：下次门诊补充合并症及耐受性评估；协调员：资料齐全后安排再次 MDT。'}};
+  function initial(caseId='A'){return {caseId,stage:0,sample:false,structured:false,verified:false,focus:'toxicity',aggregated:false,transcriptCount:0,recordReviewed:false,conclusion:'followup',reportGenerated:false,signed:false,reportView:'doctor',evidenceView:'doctor',source:'pathology'}}
+  let state=initial(),undoState=null,demoTimer=null,playing=false;
+  function announce(message){document.getElementById('demo-status').textContent=message}
+  function stopRecording(){clearTimeout(demoTimer);demoTimer=null;playing=false}
+  function invalidateMeeting(){stopRecording();state.transcriptCount=0;state.recordReviewed=false;state.reportGenerated=false;state.signed=false}
+  function maxStage(){return state.reportGenerated?4:state.aggregated?3:state.verified?2:state.structured?1:0}
+  function completed(){return [state.structured,state.verified,state.aggregated,state.reportGenerated,state.signed]}
+  function button(action,label,primary=false,disabled=false,id=''){return `<button type="button" class="demo-button${primary?' primary':''}" data-demo-action="${action}"${disabled?' disabled':''}${id?` id="${id}"`:''}>${label}</button>`}
+  function heading(eyebrow,title,description){return `<div class="demo-eyebrow">${eyebrow}</div><h3 class="demo-title" id="demo-title" tabindex="-1">${title}</h3><p class="demo-lead">${description}</p>`}
+  function footer(hint,nextLabel,disabled=false){return `<div class="demo-footer"><p id="demo-next-hint">${hint}</p><div class="demo-footer-actions">${state.stage>0?button('back','上一步'):''}<button type="button" class="demo-button primary" id="demo-next" data-demo-action="next" aria-describedby="demo-next-hint"${disabled?' disabled':''}>${nextLabel}</button></div></div>`}
+  function checkIcon(){return '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+  const fileIcon='<svg width="19" height="22" viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M4 2h8l5 5v15H4zM12 2v6h5M7 12h7M7 16h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  function materials(){
+    const files=[['门诊与病程记录','11.01 · 病史、绝经状态'],['术后病理报告','11.06 · 分型、淋巴结结果'],['分期检查摘要','11.08 · 未见远处转移记录'],['21 基因检测报告','11.20 · 复发评分']];
+    return heading('会前 · 患者与协调员','先把资料准备完整','示例已带入 3 份材料，还缺一份与本次讨论相关的检测报告。')+`<div class="demo-grid"><div class="demo-card"><h4>病例 ${state.caseId} · ${cases[state.caseId].age} 岁 · ${cases[state.caseId].menopause}</h4><ul class="demo-file-list">${files.map(([name,desc],i)=>`<li><span class="demo-file-icon">${fileIcon}</span><div><strong>${name}</strong><small>${desc} · 虚构</small></div><span class="demo-file-state${i===3&&!state.sample?' wait':''}">${i===3&&!state.sample?'待补':'已收齐'}</span></li>`).join('')}</ul></div><div class="demo-card soft"><h4>${state.sample?'资料已齐，可以整理':'试着补齐最后一份报告'}</h4><p>${state.sample?'已加入预设检测报告，示例复发评分为 18。下一步查看整理后的病例摘要。':'点击下方按钮加入预设报告，体验资料清单如何更新。这里不会打开文件选择器，也不会上传文件。'}</p>${button('add-sample',state.sample?'示例报告已补入':'补入示例报告',false,state.sample,'demo-add-sample')}<div class="demo-callout${state.sample?'':' warning'}">${state.sample?'4 / 4 份示例材料已收齐，内容仍需医生核对。':'缺少复发评分，暂不能核对 RxPONDER 的这一适用条件。'}</div><details><summary>患者上传时，怎样引导？</summary><p>先按清单准备完整报告，再逐页拍摄，保留姓名核对区、日期及结论。逐项提示缺页或模糊处；不清楚时可请协调员协助。正式系统可在这里放置分步视频。</p></details></div></div>`+footer(state.sample?'点击后展示预设结构化结果，供下一步核对。':'先补入示例报告，再生成摘要。','生成模拟摘要',!state.sample);
+  }
+  function sourceMarkup(){
+    const c=cases[state.caseId];
+    const sources={pathology:['术后病理报告 · 11.06','浸润性乳腺癌，肿瘤 2.1 cm，组织学 2 级。ER 90%，PR 70%，HER2 1+。腋窝淋巴结 2 / 12 阳性。'],history:['门诊与分期记录 · 11.01 / 11.08',`${c.age} 岁女性；${c.menopause}，由门诊记录明确记载。已行手术，分期检查摘要未见远处转移。`],genomic:['21 基因检测报告 · 11.20','21 基因 Recurrence Score：18。检测标本为本次手术的肿瘤组织。']};
+    const [title,text]=sources[state.source];
+    return `<strong>${title}</strong><blockquote>${text}</blockquote><p style="margin-top:12px">模拟原件摘录，不是真实医疗文书。</p>`;
+  }
+  function summary(){
+    const c=cases[state.caseId];
+    return heading('会前 · 医生核对','摘要有出处，关键事实可回查','点选来源，比较整理结果与模拟原件。抽取完成与医生确认，是两个不同状态。')+`<div class="demo-grid"><div class="demo-card"><h4>病例 ${state.caseId} · 术后辅助治疗讨论</h4><dl class="demo-facts">${[['年龄 / 绝经状态',`${c.age} 岁 / ${c.menopause}`],['分型','HR+ / HER2−'],['阳性腋窝淋巴结','2 / 12'],['21 基因复发评分','18'],['疾病状态','术后，无远处转移记录'],['当前核对状态',state.verified?'已人工核对（模拟）':'待人工核对']].map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl><p><strong>本次问题：</strong>是否需要在内分泌治疗基础上加入化疗？</p><label class="demo-check"><input type="checkbox" id="demo-verified"${state.verified?' checked':''}><span>我已核对摘要中的关键字段与模拟原件一致。</span></label></div><div class="demo-card soft"><h4>回查原件</h4><div class="demo-source-controls" role="group" aria-label="模拟原件来源">${[['pathology','病理报告'],['history','门诊记录'],['genomic','21 基因报告']].map(([id,label])=>`<button type="button" id="demo-source-${id}" data-demo-source="${id}" aria-pressed="${state.source===id}">${label}</button>`).join('')}</div><div class="demo-source" id="demo-source-content" aria-live="polite">${sourceMarkup()}</div></div></div>`+footer(state.verified?'事实已确认；下一步围绕同一个问题收集专科意见。':'核对原件后，勾选确认再继续。','进入会前预评',!state.verified);
+  }
+  function premeeting(){
+    return heading('会前 · 多学科预评','把意见聚到一个问题上','专科评论保留判断条件；患者的关注点也会带入会议与报告。')+`<div class="demo-grid"><div class="demo-card"><h4>专科评论 · 预设示例</h4><div class="demo-comments"><div class="demo-comment"><strong>乳腺外科</strong><p>手术与病理信息已核对。会中优先讨论术后辅助治疗选择。</p></div><div class="demo-comment"><strong>肿瘤内科</strong><p>可查阅 RxPONDER 的对应绝经分层；仍需核对当前指南、后续证据及身体状况。</p></div><div class="demo-comment"><strong>病理科</strong><p>分型与淋巴结数可回查本次手术原件。不要把历史标本的结果混入当前摘要。</p></div></div></div><div class="demo-card soft"><fieldset><legend>选择患者本次最关心的问题</legend>${Object.entries(concerns).map(([id,text])=>`<label class="demo-choice"><input type="radio" name="demo-concern" id="demo-concern-${id}" value="${id}"${state.focus===id?' checked':''}><span>${text}</span></label>`).join('')}</fieldset>${button('aggregate',state.aggregated?'意见已汇总':'汇总会前意见',false,state.aggregated,'demo-aggregate')}<p style="margin-top:12px">更改关注点，会重新汇总并撤销后续模拟审核。</p></div></div>${state.aggregated?`<div class="demo-card demo-agenda"><h4>会议议题已整理</h4><ul><li><strong>已确认：</strong>病理分型、绝经状态、淋巴结数和复发评分。</li><li><strong>待讨论：</strong>是否加化疗的依据、适用条件与不确定性。</li><li><strong>患者关注：</strong>${concerns[state.focus]}</li><li><strong>待补核：</strong>当前指南、身体状况与方案风险；不按评论数量自动形成共识。</li></ul></div>`:''}`+footer(state.aggregated?'会上从待讨论问题开始，同时确认资料是否有变化。':'先汇总意见，形成本次会议议题。','进入模拟会议',!state.aggregated);
+  }
+  function transcript(){
+    const c=cases[state.caseId];
+    return [['主持医生','00:00','病例摘要已核对。本次讨论是否在内分泌治疗基础上加入化疗。'],['肿瘤内科','00:18',c.cohort==='post'?'RxPONDER 的绝经后分层未观察到加化疗的显著 IDFS 获益。这不等于两种治疗已证明等效，还要结合当前指南与个体情况。':'RxPONDER 的绝经前分层中，加化疗组 5 年 IDFS 高 4.9 个百分点。这不是个体获益预测，也没有回答卵巢抑制能否替代化疗。'],['协调员','00:42',`患者提出：“${concerns[state.focus]}”请把解释与下一步安排写入患者版报告。`]];
+  }
+  function evidence(){
+    const c=cases[state.caseId],pre=c.cohort==='pre',patient=state.evidenceView==='patient';
+    return `<div class="segmented" role="group" aria-label="模拟会议证据视图">${[['doctor','医生核查'],['patient','患者解释']].map(([id,label])=>`<button type="button" id="demo-evidence-${id}" data-demo-evidence="${id}" aria-pressed="${state.evidenceView===id}">${label}</button>`).join('')}</div><p><strong>RxPONDER · ${c.menopause}分层</strong><br>2021 年原始发表 · 5 年 IDFS</p><div class="demo-evidence-result"><div><small>单独内分泌治疗</small><strong>${patient?(pre?'约 89 / 100':'约 92 / 100'):(pre?'89.0%':'91.9%')}</strong></div><div><small>化疗＋内分泌治疗</small><strong>${patient?(pre?'约 94 / 100':'约 91 / 100'):(pre?'93.9%':'91.3%')}</strong></div></div><p>${patient?(pre?'每 100 人中，研究中加化疗组约多 5 人在 5 年时未发生所定义的 IDFS 事件。':'两组结果未见显著差异，不能只凭四舍五入后的每 100 人数字判断疗效高低。'):(pre?'绝对差 4.9 个百分点；HR 0.60，95% CI 0.43–0.83，P=.002。':'未观察到加化疗的显著 IDFS 获益；HR 1.02，95% CI 0.82–1.26，P=.89。')}</p><div class="demo-match">${checkIcon()}<span>病例关键入组条件已核对（模拟）</span></div><details><summary>适用条件与局限</summary><p>HR+/HER2−、术后无远处转移、1–3 个阳性腋窝淋巴结、21 基因复发评分 0–25；本例为 ${c.menopause}、2 个阳性淋巴结、评分 18。条件匹配不等于自动适用某项治疗建议。</p><p>IDFS 是无浸润性疾病生存，不是总生存。${pre?'本研究未回答卵巢抑制能否替代化疗。':'差异不显著不等于证明两种疗法等效。'}主要不良反应尚未在此卡列全，需要医生另行补充；正式使用须补查现行指南与后续证据。</p></details><a class="demo-evidence-source" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/" target="_blank" rel="noopener noreferrer">核对原始研究 · NEJM 2021 ↗</a>`;
+  }
+  function meeting(){
+    const complete=state.transcriptCount===3;
+    return heading('会中 · 记录、查证与确认','听到的讨论，先成为待核草稿','播放的是预设文本，不使用麦克风。先查看记录和证据，再确认结论与待办。')+`<div class="demo-grid"><div class="demo-card"><h4>模拟讨论记录 · ${state.transcriptCount} / 3 段</h4><div class="demo-meeting-controls">${button('play',complete?'重新播放':playing?'暂停模拟记录':state.transcriptCount?'继续模拟记录':'播放模拟讨论',false,false,'demo-play')}${button('skip','显示完整记录',false,complete,'demo-skip')}</div><div class="demo-transcript" aria-live="polite" aria-relevant="additions text">${state.transcriptCount?transcript().slice(0,state.transcriptCount).map(([speaker,time,text])=>`<div class="demo-comment"><strong>${speaker} <small>· ${time}</small></strong><p>${text}</p></div>`).join(''):`<div class="demo-transcript-empty"><svg width="42" height="36" viewBox="0 0 42 36" fill="none" aria-hidden="true"><path d="M5 14v8M13 8v20M21 3v30M29 9v18M37 14v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>点击播放，观察讨论如何逐段记录。<br>也可以直接显示完整记录。</span></div>`}</div></div><div class="demo-card soft"><h4>与当前问题相关的证据</h4>${evidence()}</div></div><div class="demo-decision"><fieldset><legend>选择本次模拟会议的结论</legend>${Object.entries(decisions).map(([id,d])=>`<label class="demo-choice"><input type="radio" name="demo-conclusion" id="demo-conclusion-${id}" value="${id}"${state.conclusion===id?' checked':''}><span><strong>${d.title}</strong><br>${d.doctor}</span></label>`).join('')}</fieldset><label class="demo-check"><input type="checkbox" id="demo-record-reviewed"${state.recordReviewed?' checked':''}${!complete?' disabled':''}><span>${complete?'我已复核模拟记录，确认所选结论及待办。':'先播放或显示完整记录，再核对结论及待办。'}</span></label></div>`+footer(state.recordReviewed?'两份报告将引用相同的已确认事实、结论和待办。':'记录与结论尚未确认，不会自动生成已审核报告。','生成双份报告',!state.recordReviewed);
+  }
+  function reportSections(){
+    const c=cases[state.caseId],d=decisions[state.conclusion],patient=state.reportView==='patient';
+    const history=patient?`${c.age} 岁，${c.menopause}，已完成手术。肿瘤为激素受体阳性、HER2 阴性；2 个腋窝淋巴结阳性，21 基因复发评分为 18。`:`${c.age} 岁女性，${c.menopause}；术后 HR+/HER2−，ER 90%、PR 70%、HER2 1+；腋窝淋巴结 2/12 阳性，RS 18；无远处转移记录。关键字段已对照模拟原件确认。`;
+    const sections=[['病史摘要',history],['本次结论',patient?d.patient:d.doctor],['患者关注',concerns[state.focus]]];
+    if(!patient)sections.push(['讨论依据与保留条件',`参考 RxPONDER 2021 ${c.menopause}预设分层。${c.cohort==='post'?'未观察到加化疗的显著 IDFS 获益；并非等效性证明。':'加化疗组 5 年 IDFS 高 4.9 个百分点；不是个体获益预测。'}须补查现行指南、后续证据及耐受性；不因摘要或多数意见自动形成治疗决定。`]);
+    sections.push(['还需解释与核实',patient?'需要继续比较化疗与内分泌治疗等选项，解释可能获益、主要风险和不确定性。研究中的群体结果不能保证您的个人效果。':'方案主要风险及替代方案尚需完整解释；共同决策与当前指南核对尚未完成。'],['下一步安排',d.task],['资料与证据',patient?'本次模拟病历资料；RxPONDER 2021 原始研究。具体治疗请以经治医生后续确认结果为准。':'模拟门诊记录、术后病理、分期检查、21 基因报告；Kalinsky et al., NEJM 2021, DOI 10.1056/NEJMoa2108873。']);
+    return sections;
+  }
+  function report(){
+    const patient=state.reportView==='patient';
+    return heading('会后 · 医生审核','一份确认结果，两种阅读方式','切换医生版与患者版，看看同一结论如何分别用于专业追溯和患者沟通。')+`<div class="demo-report-top"><div class="segmented" role="group" aria-label="模拟报告版本">${[['doctor','医生版'],['patient','患者版']].map(([id,label])=>`<button type="button" id="demo-report-${id}" data-demo-report="${id}" aria-pressed="${state.reportView===id}">${label}</button>`).join('')}</div><span class="badge${state.signed?'':' amber'}">${state.signed?'模拟审核通过':'待模拟审核'} · 同一份结论</span></div><article class="demo-report" id="demo-report-preview" aria-label="模拟报告预览"><h4>乳腺肿瘤 MDT · ${patient?'患者':'医生'}版</h4><p class="demo-report-meta">虚构病例 ${state.caseId} · 演示版本 v1 · 不用于诊疗</p>${reportSections().map(([title,text])=>`<h5>${title}</h5><p>${text}</p>`).join('')}<p class="demo-stamp">${state.signed?'模拟审核通过；没有真实医生签署。':'模拟草稿，尚未审核。'}${patient?'患者版省略逐段讨论，保留结论、重要未决事项和安排。':'医生版保留必要讨论依据与资料来源。'}</p></article><div class="demo-footer"><p>${state.signed?'两种视图共用审核状态。可下载当前版本的示例文本。':'试着完成模拟审核，解锁示例报告下载。演示操作不代表真实签署。'}</p><div class="demo-footer-actions">${button('back','上一步')}${state.signed?button('download',`下载${patient?'患者':'医生'}版示例`,true,false,'demo-download'):button('sign','模拟审核通过',true,false,'demo-sign')}</div></div>`;
+  }
+  const screens=[materials,summary,premeeting,meeting,report];
+  function render(focusId=null){
+    const done=completed(),count=done.filter(Boolean).length;
+    document.getElementById('demo-case').value=state.caseId;
+    document.getElementById('demo-stages').innerHTML=stageNames.map((label,i)=>`<button type="button" id="demo-stage-${i}" data-demo-stage="${i}" class="${done[i]?'demo-done':''}"${state.stage===i?' aria-current="step"':''}${i>maxStage()?' disabled':''} aria-label="${label}${done[i]?'，已完成':i>maxStage()?'，完成前序步骤后开放':''}"><span class="demo-stage-number" aria-hidden="true">${done[i]?'✓':String(i+1).padStart(2,'0')}</span><span>${label}</span></button>`).join('');
+    document.getElementById('demo-progress-label').textContent=`已完成 ${count} / 5`;
+    document.getElementById('demo-progress').value=count;
+    document.getElementById('demo-notice').hidden=!undoState;
+    panel.innerHTML=screens[state.stage]();
+    if(focusId){const target=document.getElementById(focusId);if(target&&!target.disabled)target.focus({preventScroll:true})}
+  }
+  function go(stage){
+    if(stage<0||stage>maxStage())return;
+    stopRecording();state.stage=stage;render('demo-title');
+    const top=panel.getBoundingClientRect().top;
+    if(top<95||top>window.innerHeight-160)panel.scrollIntoView({block:'start',behavior:prefersLessMotion()?'instant':'smooth'});
+    announce(`当前步骤：${stageNames[stage]}。`);
+  }
+  function scheduleRecording(){
+    demoTimer=setTimeout(()=>{
+      demoTimer=null;
+      if(!playing||state.stage!==3)return;
+      const activeId=document.activeElement?.id;
+      state.transcriptCount=Math.min(3,state.transcriptCount+1);
+      if(state.transcriptCount===3){playing=false;announce('3 段模拟记录已显示，请复核结论和待办。')}
+      else scheduleRecording();
+      render(activeId);
+    },1300);
+  }
+  function reset(caseId){
+    stopRecording();undoState={...state};state=initial(caseId);
+    document.getElementById('demo-notice-text').textContent=`已${caseId===undoState.caseId?'重新开始':'切换至病例 '+caseId}，可以撤销。`;
+    render('demo-case');announce('模拟流程已重新开始。可点击撤销恢复。');
+  }
+  root.addEventListener('click',event=>{
+    const target=event.target.closest('button');if(!target||target.disabled)return;
+    if(target.dataset.demoAction==='undo'){
+      if(undoState){stopRecording();state=undoState;undoState=null;render('demo-title');announce('已恢复之前的模拟进度。')}
+      return;
+    }
+    if(target.dataset.demoAction==='reset'){reset(state.caseId);return}
+    undoState=null;
+    if(target.dataset.demoStage!==undefined){go(Number(target.dataset.demoStage));return}
+    if(target.dataset.demoSource){state.source=target.dataset.demoSource;render(target.id);return}
+    if(target.dataset.demoEvidence){state.evidenceView=target.dataset.demoEvidence;render(target.id);return}
+    if(target.dataset.demoReport){state.reportView=target.dataset.demoReport;render(target.id);announce(`已切换至${state.reportView==='patient'?'患者':'医生'}版报告。`);return}
+    switch(target.dataset.demoAction){
+      case 'add-sample':state.sample=true;render('demo-next');announce('已补入示例报告，4 份材料已收齐。');break;
+      case 'back':go(state.stage-1);break;
+      case 'next':
+        if(state.stage===0&&state.sample){state.structured=true;go(1)}
+        else if(state.stage===1&&state.verified)go(2);
+        else if(state.stage===2&&state.aggregated)go(3);
+        else if(state.stage===3&&state.recordReviewed&&state.transcriptCount===3){state.reportGenerated=true;go(4)}
+        break;
+      case 'aggregate':state.aggregated=true;render('demo-next');announce('会前意见已汇总为确认事实、待讨论问题及患者关注。');break;
+      case 'play':
+        if(playing)stopRecording();
+        else {if(state.transcriptCount===3){state.transcriptCount=0;state.recordReviewed=false;state.reportGenerated=false;state.signed=false}playing=true;scheduleRecording()}
+        render('demo-play');announce(playing?'正在播放预设模拟记录。':'模拟记录已暂停。');break;
+      case 'skip':stopRecording();state.transcriptCount=3;render('demo-play');announce('完整模拟记录已显示，请复核结论和待办。');break;
+      case 'sign':
+        if(state.reportGenerated&&state.recordReviewed){state.signed=true;render('demo-download');announce('模拟审核通过，两份报告状态已同步。没有真实医生签署。')}
+        break;
+      case 'download':{
+        if(!state.signed)return;
+        const label=state.reportView==='patient'?'患者':'医生';
+        const text=`AI MDT · ${label}版示例报告\n虚构病例 ${state.caseId} · 演示版本 v1\n仅供交互演示，不用于诊疗；模拟审核通过，没有真实医生签署。\n\n`+reportSections().map(([title,body])=>`${title}\n${body}`).join('\n\n')+'\n\n原始研究：https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/\n';
+        const url=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));
+        const link=document.createElement('a');link.href=url;link.download=`AI-MDT-虚构病例${state.caseId}-${label}版示例.txt`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        announce(`${label}版示例文本已准备下载。`);break;
+      }
+    }
+  });
+  root.addEventListener('change',event=>{
+    const input=event.target;
+    if(input.id==='demo-case'){reset(input.value);return}
+    undoState=null;
+    if(input.id==='demo-verified'){
+      state.verified=input.checked;
+      if(!state.verified){state.aggregated=false;invalidateMeeting()}
+      render(input.id);announce(state.verified?'关键字段已核对。':'已撤销摘要核对，后续会议与报告审核已失效。');
+    }else if(input.name==='demo-concern'){
+      state.focus=input.value;state.aggregated=false;invalidateMeeting();render(input.id);announce('患者关注已更新，请重新汇总会前意见。后续模拟审核已撤销。');
+    }else if(input.name==='demo-conclusion'){
+      state.conclusion=input.value;state.recordReviewed=false;state.reportGenerated=false;state.signed=false;render(input.id);announce('结论已更新，请重新确认记录及待办。');
+    }else if(input.id==='demo-record-reviewed'){
+      state.recordReviewed=input.checked&&state.transcriptCount===3;
+      if(!state.recordReviewed){state.reportGenerated=false;state.signed=false}
+      render(input.id);announce(state.recordReviewed?'记录、结论与待办已确认，可生成双份报告。':'已撤销记录确认，报告需重新审核。');
+    }
+  });
+  root.addEventListener('keydown',event=>{
+    const group=event.target.closest('.demo-stages,.demo-source-controls,.segmented');if(!group)return;
+    const buttons=Array.from(group.querySelectorAll('button:not(:disabled)'));
+    const index=buttons.indexOf(event.target);if(index<0)return;
+    let next;
+    if(event.key==='ArrowRight'||event.key==='ArrowDown')next=buttons[(index+1)%buttons.length];
+    if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=buttons[(index-1+buttons.length)%buttons.length];
+    if(event.key==='Home')next=buttons[0];if(event.key==='End')next=buttons[buttons.length-1];
+    if(next){event.preventDefault();next.click();document.getElementById(next.id)?.focus({preventScroll:true})}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stopRecording();render()}});
+  render();
+})();
 
 </script>
 </body>
