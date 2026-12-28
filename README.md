@@ -3,8 +3,13 @@
 乳腺肿瘤 AI MDT 交互研究专题。
 
 - [专题首页](https://kylokuo.github.io/AI-MDT/)
+- [商业模式优先级](https://kylokuo.github.io/AI-MDT/models/)
 - [Evidence · 会诊模拟与循证展示](https://kylokuo.github.io/AI-MDT/evidence/)
 - [入院与商业化洞察](https://kylokuo.github.io/AI-MDT/insights/)
+
+## 商业模式优先级
+
+首页首推 `models/`。可按院外起步、采购证据或跨机构复制比较十种方案，查看每个买方的交付与停止条件，并对三种合同做首年贡献和成本压力测试。排序是策略假设，演示值不代表实际报价、意向订单或利润。`models/data.js` 保存方案和评分，`models/app.js` 处理排序与测算。
 
 ## 商业化洞察
 
