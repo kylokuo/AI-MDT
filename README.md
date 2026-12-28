@@ -1,8 +1,16 @@
 # AI-MDT
 
-乳腺肿瘤 AI MDT 提效、Evidence 展示与版权边界调研。
+乳腺肿瘤 AI MDT 交互研究专题。
 
-网站：https://kylokuo.github.io/AI-MDT/
+- [专题首页](https://kylokuo.github.io/AI-MDT/)
+- [Evidence · 会诊模拟与循证展示](https://kylokuo.github.io/AI-MDT/evidence/)
+- [入院与商业化洞察](https://kylokuo.github.io/AI-MDT/insights/)
+
+## 商业化洞察
+
+2026 年 12 月 28 日整理。查看采购案例和六组对标方案，对比系统接入、硬件选择与付费模式。可调整四种情景的参数，导出测算和采购 CSV，或打印 PDF。测算假设不代表实际合同、报价或临床效果。输入和试点勾选仅在当前页面内有效。
+
+## Evidence
 
 页面包含五步模拟体验、实例对照、六步流程、医生/患者 Evidence 视图、授权边界、完整报告及 19 项来源。研究与政策核查日期为 2026 年 12 月 3 日。
 
@@ -12,8 +20,8 @@
 
 ## 本地查看
 
-直接用浏览器打开 `index.html`。页面样式和交互均已内嵌，无需安装依赖；查看外部来源需联网。
+在仓库根目录执行 `python -m http.server 8000 --bind 127.0.0.1`，浏览器访问 `http://127.0.0.1:8000/`。两个报告也可分别直接打开各自的 `index.html`。查看外部来源需联网。
 
 ## 发布
 
-GitHub Pages 从 `main` 分支根目录发布。更新 `index.html` 后推送到 `main` 即可触发部署。
+GitHub Pages 从 `main` 分支根目录发布。首页使用 `assets/` 中的配图。旧首页的章节书签（如 `#experience`、`#evidence`、`#ref-1`）由首页脚本转至 `evidence/`，保留对应锚点。
