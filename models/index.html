@@ -4,36 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="深至乳腺肿瘤 AI MDT 的十种商业模式。切换经营目标，对比买方、结算方式、试点与风险，测算首单贡献。">
-<title>十种商业模式与优先级 · 乳腺肿瘤 AI MDT</title>
+<meta name="description" content="体验橙欣 Cx 与暖欣 Dx 的会后协作，估算双端年度收入。切换经营目标，对比买方、结算方式、试点与风险，测算首单贡献。">
+<title>Cx × Dx 双端体验与商业模式 · 乳腺肿瘤 AI MDT</title>
 <link rel="stylesheet" href="style.css">
-<script src="data.js" defer></script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="duo.css">
+<script src="data.js?v=duo1" defer></script>
+<script src="app.js?v=duo1" defer></script>
+<script src="duo.js?v=1" defer></script>
 </head>
 <body>
-<header><nav class="wrap" aria-label="专题导航"><a href="../" class="home"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M10 3 4 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>AI MDT</a><a href="#ranking">模式排名</a><a href="#trial">首单测算</a><a href="#sources">依据</a></nav></header>
+<header><nav class="wrap" aria-label="专题导航"><a href="../" class="home"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M10 3 4 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>AI MDT</a><a href="#duo">双端体验</a><a href="#ranking">模式排名</a><a href="#growth">年度测算</a><a href="#trial">首单测算</a><a href="#sources">依据</a></nav></header>
 <main>
 <div class="cover"><div class="wrap hero"><div><span class="eyebrow">乳腺肿瘤 AI MDT　/　商业策略</span>
-<h1>先卖哪一项服务？</h1>
-<p>建议先找两类客户试单。体检中心需要追踪异常报告的后续处理，二诊平台需要在专家接诊前收齐资料。两者都能在院外验证，医院接口可以晚一步再做。</p>
-<a class="primary" href="#ranking">比较十种商业模式 ↓</a></div><img src="../assets/layers.svg" alt=""></div></div>
+<h1>一次会诊，<br>两端如何接力？</h1>
+<p>在橙欣补交报告，在暖欣核对变化，再把医生确认的安排交还患者。体验一次完整协作，看看哪一步值得机构付费。</p>
+<div class="goLinks"><a class="startBtn" href="#duo">体验 Cx × Dx ↓</a><a class="primary" href="#ranking">比较商业模式 →</a></div></div><img src="../assets/duo.svg" alt=""></div></div>
 <div class="wrap">
-<section class="case"><div><span class="eyebrow">同一份补充病理报告</span><h2>三种买方，三种验收方式</h2></div>
-<div class="examples"><article><b>体检中心</b><p>核对这次补件有没有人接手。按站点覆盖和有效跟进记录验收。</p></article><article><b>二诊平台</b><p>确认专家看到的是哪一版。按带原件出处、通过复核的病例包验收。</p></article><article><b>软件厂商</b><p>让现有系统标出新旧差异。按部署机构、版本测试和售后责任验收。</p></article></div>
-<p class="note">三种合同是备选路径。每次服务要明确委托方、授权范围与责任人，同一项工作不重复收费。</p></section>
+<section id="duo" class="duo">
+<div class="simTitle"><div><span class="eyebrow">Cx × Dx　/　双端模拟</span><h2>会诊后，新报告到了。</h2></div><button data-act="restart" class="textBtn">↺　重新体验</button></div>
+<p class="lead">周二的会诊已经结束，周三患者拿到补充病理报告。可以在 Cx 主动补件，也可以从 Dx 邀请患者。</p>
+<div class="simBody" id="simBody">
+<div id="milestones" aria-label="协作进度"></div>
+<div class="roleSwitch" role="group" aria-label="切换操作端"><button data-act="cx">Cx · 橙欣患者端</button><button data-act="dx">Dx · 暖欣医生端</button></div>
+<div class="desks"><article class="desk patient" id="cxDesk" aria-label="橙欣患者端"></article><article class="desk doctor" id="dxDesk" aria-label="暖欣医生端"></article></div>
+<div id="statusLine" role="status"></div>
+</div>
+<p class="note">以上为拟议交互，使用虚构病例与预设文本。仅在当前页面演示，无需登录或上传资料，不连接真实账户，不生成医疗意见。刷新后重置。</p>
+<details><summary>查看本次操作记录与授权边界</summary><div id="history"></div><p>授权仅覆盖演示中的指定医生与本次补件，撤回后关闭医生端访问。真实场景的历史记录与留存按机构制度处理，其他医生查阅需另行授权。</p></details>
+</section>
+<section id="value"><span class="eyebrow">产品价值　/　从一次会诊到长期管理</span><h2>同一份补件，谁愿意为它付费？</h2>
+<p class="lead">换一个买方，看看刚才的操作能证明什么。下面只展示当前模拟进度，不会生成订单。</p>
+<div class="seg" id="buyers" role="group" aria-label="切换买方"><button>乳腺中心</button><button>体检机构</button><button>二诊平台</button><button>软件厂商</button></div>
+<div id="buyerInfo" aria-live="polite"></div>
+<p class="note">几个买方代表不同的合同选择。同一服务不重复结算，临床决策与服务费分开。科研或药企合作须独立审查，不向资助方开放患者档案。</p>
+<details><summary>双端已有能力与需要新开发的功能</summary><div class="refs"><article><h3>Cx 让患者有理由回来</h3><p>沿用档案、报告整理和复查提醒。先加本次授权、补件和任务回执，再验证患者是否愿意在下一次复诊时继续使用。看新增有效建档、首次补件成功率与 90 天回访率。</p></article><article><h3>Dx 让医生知道何时要复核</h3><p>沿用患者管理与医带患入口。先加新旧材料对照、待复核列表和确认记录，再验证医生是否能减少重复核对。看复核用时、退件率与活跃医生数。</p></article><article><h3>影像设备与多中心协作</h3><p>先接已有影像终端，获授权后关联报告出处和所属机构。将同一套核对规则交给联盟试用，比较第二站部署人日和跨院回执率。</p></article><article><h3>决策与执行可以复盘</h3><p>区分原始材料、医生确认、患者自报和机构核验。机构可以对照会诊前后的任务变化。随访数据不能直接证明治疗因果关系。</p></article></div></details>
+</section>
 <section id="ranking">
 <span class="eyebrow">01　/　经营选择</span><h2>换一个目标，谁排第一？</h2>
-<p class="lead">默认从深至现有院外业务出发，优先寻找能低成本验证、也有机会重复销售的服务。点击任意一行查看具体做法。</p>
-<div id="modes" class="seg" role="group" aria-label="经营目标"><button aria-pressed="true">院外起步</button><button aria-pressed="false">采购证据优先</button><button aria-pressed="false">跨机构复制优先</button></div>
+<p class="lead">双端协同看患者和医生能否持续用起来。切换到院外起步、采购证据或跨机构复制，可以比较另一组更适合验证首单的十种合同方案。</p>
+<div id="modes" class="seg" role="group" aria-label="经营目标"><button aria-pressed="true">双端协同</button><button aria-pressed="false">院外起步</button><button aria-pressed="false">采购证据优先</button><button aria-pressed="false">跨机构复制优先</button></div>
 <p id="reason" aria-live="polite"></p>
-<div class="board"><div class="list"><div class="thead"><b>排名与买方</b><b>优先分 / 100</b></div><div id="rows"></div></div>
+<div class="board"><div class="list"><div class="thead"><b>排名与买方</b><b id="rankHeading">战略顺位</b></div><div id="rows"></div></div>
 <article id="detail" tabindex="-1" aria-label="所选模式详情"></article></div>
-<details id="method"><summary>评分依据、权重和排名局限</summary>
+<details id="method"><summary>排序依据、权重和局限</summary><div id="strategyNotes"><p>双端协同采用战略顺位，不给出虚构的量化收益。优先考虑能否带来真实授权与持续使用，其次看是否能复用现有影像渠道、医生工作台，以及是否有独立的服务验收和续费机会。</p><p>这个视角将专病管理、软硬件组合、医生团队订阅等作为独立产品。其余三个视角比较具体合同，候选项不同，不能直接对比名次。若普通提醒即可解决需求，或患者与医生无意继续使用，应下调专病管理优先级。</p></div><div id="scoreNotes" hidden>
 <p>五项各评 1–5 分，数值越大越有利。优先分为各项分值乘对应百分制权重，相加后除以 5。同分视为并列，按院外适配度优先展示。下表显示当前目标的权重和各项原始判断。</p>
 <div id="matrix" tabindex="0" role="region" aria-label="各项评分，可左右滚动"></div>
 <p><b>院外适配</b>关注现有入口和服务能力能否复用。<b>采购证据</b>从买方设想、相邻服务案例到国内同类采购依次增强。<b>启动便利</b>考虑接口、签约和交付负担。<b>复制潜力</b>看跨站部署是否需要新增大量人力。<b>风险可控</b>看数据使用、责任划分和利益冲突能否限定。</p>
-<p>评分是供团队讨论的主观估计，不能解释为成交概率、利润率或市场份额。默认情景下第一和第二仅差 1 分，应并行验证。任何方案若无合法处理依据、明确买方或医疗责任主体，直接暂停，不用高分抵消。</p></details>
+<p>评分是供团队讨论的主观估计，不能解释为成交概率、利润率或市场份额。院外起步情景下第一和第二仅差 1 分，应并行验证。任何方案若无合法处理依据、明确买方或医疗责任主体，直接暂停，不用高分抵消。</p></div></details>
 </section></div>
+<section class="wrap" id="growth"><span class="eyebrow">双端经营测算　/　年度情景</span><h2>会诊结束后，还能带来多少服务收入？</h2>
+<p class="lead">调整中心数量、建档率和付费转化，观察新增医患关系与收入。默认按每人一年一次会诊估算，重复病例可单独扣除。</p>
+<div class="calculator growthCalc"><div><div class="barTitle"><b>年度业务假设</b><button class="link" id="resetGrowth">恢复示例</button></div>
+<div id="growthInputs"></div><label class="checkLine"><input type="checkbox" checked id="separate">另有独立签约、可单独计费的管理服务</label><label class="checkLine"><input type="checkbox" id="binding">仅已绑定医生的新增用户可转化</label></div>
+<aside id="growthResult" aria-live="polite"></aside></div>
+<details><summary>口径、去重和收入边界</summary><p>年会诊量 = 中心数 × 月均例数 × 12。剔除同一人重复出现的例次，再乘新增有效建档率，排除已有用户。新增绑定量按新增建档人数计算。付费人数默认以新增建档为分母，也可改为新增绑定。每一步人数四舍五入，绑定和付费是两个可能重叠的群体，不相加。</p>
+<p>年度收入 = 中心数 × 单中心年费 ＋ 付费人数 × 每人增量年收入。仅计算新签、独立验收的管理服务，不包括医院诊疗费、药企资助、设备销售和无法归因的自然增长。若管理服务已包含在中心年费内，请取消独立签约。假设年费足额确认，未扣实施、获客、运营与研发成本。下方首单测算独立计算，不再相加。</p></details>
+</section>
 <div class="shade"><section id="trial" class="wrap"><span class="eyebrow">02　/　订单经济性</span><h2>第一份合同能留下多少钱？</h2>
 <p class="lead">用同一套算法比较院外起步排名前三的方案。输入均为演示假设，未取得客户报价。以下按合同首年、未税、未折现计算。</p>
 <div class="calculator"><div><div id="presets" class="seg" role="group" aria-label="选择首单测算方案"><button aria-pressed="true">体检站点</button><button aria-pressed="false">二诊服务</button><button aria-pressed="false">组件授权</button></div><p id="contract"></p><div id="fields"></div><button id="reset" class="link">恢复当前示例</button></div>
@@ -48,10 +74,10 @@
 <li><b>第 15–30 天</b><div><h3>用付费小单筛选方向</h3><p>提出有范围、有验收人、有付款日期的试单。优先推进取得付费合同且压力测试下仍有正贡献的方向。若只有口头兴趣，暂缓大规模开发。实际收款与第二站复用是下一轮扩张条件。</p></div></li></ol>
 <p class="note"><strong>如何识别误判？</strong> 如果普通提醒工具也能达到相同效果，就把随访收入单独核算。只有在需要多学科协作的病例上，原件回查、版本核对或医生复核出现可重复的改善，才继续投资 MDT 功能。</p><p class="note">以上天数、家数、样本数和通过条件均为建议。模拟测试不证明临床安全或疗效。真实资料须经合法授权与相应审批后才能处理。</p></section>
 <section id="sources"><span class="eyebrow">04　/　证据与边界</span><h2>哪些判断已有依据？</h2>
-<div class="refs"><article><h3>院外起点</h3><p><a href="https://www.senzco.com/platform" target="_blank" rel="noopener noreferrer">深至科技产品介绍 ↗</a> 描述了影像终端、橙欣与暖欣。现有客户能否触达、是否允许跨系统复用、是否愿意付费，均须另行确认。</p></article>
+<div class="refs"><article><h3>院外起点</h3><p><a href="https://www.senzco.com/platform" target="_blank" rel="noopener noreferrer">深至科技产品介绍 ↗</a> 描述了影像终端、橙欣与暖欣。<a href="https://apps.apple.com/cn/app/%E6%A9%99%E6%AC%A3%E5%81%A5%E5%BA%B7/id6807821106" target="_blank" rel="noopener noreferrer">橙欣应用介绍 ↗</a> 和<a href="https://dx.senzco.com/legal/privacy.html" target="_blank" rel="noopener noreferrer">暖欣隐私政策 ↗</a> 说明档案管理与医患授权基础。双端原型、协作流程及收费均为提案，未接入真实产品。</p></article>
 <article><h3>海外服务参照</h3><p><a href="https://www.2nd.md/" target="_blank" rel="noopener noreferrer">2nd.MD ↗</a> 介绍雇主福利与病历收集，<a href="https://www.color.com/employers/" target="_blank" rel="noopener noreferrer">Color ↗</a> 向雇主提供肿瘤照护。两者支持服务组合的设想，无法证明国内定价或采购意愿。</p></article>
 <article><h3>国内采购与竞争</h3><p><a href="../insights/#market">原调研的七项软件样本</a>包含普通 MDT 和不同规模项目，支持医院有采购先例。<a href="https://www.pingan.com/official/strategyDetail/27936716" target="_blank" rel="noopener noreferrer">平安的产品介绍 ↗</a>涉及医生端和患者端，未披露本页所设的合同条件。</p></article>
 <article><h3>不可跨越的边界</h3><p>遵循<a href="https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" target="_blank" rel="noopener noreferrer">个人信息保护法 ↗</a>，核对敏感信息处理、委托范围、授权和影响评估。不得出售患者名单或按处方、转诊分成。临床意见由有资质机构和医生负责，涉及辅助诊疗时先核定产品监管分类。</p></article></div></section></div>
 </main>
-<footer><div class="wrap"><a href="../">← 专题首页</a><a href="../insights/">入院与商业化洞察</a><a href="../evidence/">Evidence</a><a href="#ranking">回到排名 ↑</a></div></footer>
+<footer><div class="wrap"><a href="#sources">依据与边界</a><a href="../">← 专题首页</a><a href="../insights/">入院与商业化洞察</a><a href="../evidence/">Evidence</a><a href="#ranking">回到排名 ↑</a></div></footer>
 </body></html>

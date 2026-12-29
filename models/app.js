@@ -14,24 +14,34 @@ function segment(id, render) {
   [...el(id).children].forEach((button, i)=>button.addEventListener('click',()=>render(i)));
   render(0);
 }
-function rank(index){
-  const {weights,reason}=objectives[index];
-  const sorted=models.map(m=>({...m,score:m.scores.reduce((s,v,i)=>s+v*weights[i],0)/5})).sort((a,b)=>b.score-a.score || b.scores[0]-a.scores[0]);
-  const position=i=>pad(sorted.findIndex(m=>m.score===sorted[i].score)+1);
+function rank(index,initial=0){
+  const strategic=index===0;
+  const {weights,reason}=strategic?{reason:'优先验证会诊后还有没有第二次有价值的互动。若目标是尽快拿到首单，可切换到「院外起步」。'}:objectives[index-1];
+  el('rankHeading').textContent=strategic?'双端路径':'优先分 / 100';
+  el('strategyNotes').hidden=!strategic;el('scoreNotes').hidden=strategic;
+  const sorted=strategic?portfolio:models.map(m=>({...m,score:m.scores.reduce((s,v,i)=>s+v*weights[i],0)/5})).sort((a,b)=>b.score-a.score || b.scores[0]-a.scores[0]);
+  const position=i=>strategic?pad(i+1):pad(sorted.findIndex(m=>m.score===sorted[i].score)+1);
   choose('modes',index);
-  el('reason').innerHTML=`<strong>首选 · ${sorted[0].name}</strong>　${reason} <a href="#method">查看评分依据 ↓</a>`;
-  el('rows').innerHTML=sorted.map((m,i)=>`<button aria-pressed="false" aria-controls="detail"><span class="num">${position(i)}</span><span><b>${m.name}</b><small>${m.buyer}</small></span><span class="score">${m.score}<i style="--value:${m.score}%"></i></span></button>`).join('');
+  el('reason').innerHTML=`<strong>首选 · ${sorted[0].name}</strong>　${reason} <a href="#method">查看排序依据 ↓</a>`;
+  el('rows').innerHTML=sorted.map((m,i)=>`<button aria-pressed="false" aria-controls="detail"><span class="num">${position(i)}</span><span><b>${m.name}</b><small>${m.buyer}</small></span>${strategic?'<span class="pathArrow" aria-hidden="true">›</span>':`<span class="score">${m.score}<i style="--value:${m.score}%"></i></span>`}</button>`).join('');
   function select(i,scroll){
     choose('rows',i);
     const m=sorted[i];
-    const values=[['签约对象',m.pain],['交付内容',m.deliver],['收费方式',m.bill],['第一笔试单',m.test],['停止条件',m.stop],['评分理由',m.why]];
+    const values=[['签约对象',strategic?m.buyer:m.pain],[strategic?'双端分工':'交付内容',m.deliver],['收费方式',m.bill],['第一笔试单',m.test],['停止条件',m.stop],[strategic?'排序理由':'评分理由',m.why]];
     el('detail').innerHTML=`<div class="eyebrow">${position(i)}　/　${m.unit}</div><h3>${m.name}</h3><p class="pitch">${m.pitch}</p><dl>${values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><a class="back" href="#rows">↑ 返回列表</a>`;
     if(scroll && (matchMedia('(max-width: 900px)').matches || el('detail').getBoundingClientRect().top<56)){el('detail').focus({preventScroll:true});el('detail').scrollIntoView({block:'start'});}
   }
-  [...el('rows').children].forEach((b,i)=>b.onclick=()=>select(i,true));select(0,false);
+  [...el('rows').children].forEach((b,i)=>b.onclick=()=>select(i,true));select(initial,false);
+  if(strategic)return;
   el('matrix').innerHTML=`<table><thead><tr><th>商业模式</th>${axes.map((a,i)=>`<th>${a}<br>${weights[i]}%</th>`).join('')}<th>优先分</th></tr></thead><tbody>${sorted.map(m=>`<tr><th>${m.name}</th>${m.scores.map(n=>`<td>${n}</td>`).join('')}<td>${m.score}</td></tr>`).join('')}</tbody></table>`;
 }
 segment('modes',rank);
+el('buyerInfo').addEventListener('click',event=>{
+  const path=event.target.closest('[data-path]');if(!path)return;
+  event.preventDefault();rank(0,Number(path.dataset.path));
+  const target=matchMedia('(max-width: 900px)').matches?'detail':'ranking';
+  history.pushState(null,'','#'+target);el(target).scrollIntoView();
+});
 el('reason').addEventListener('click',e=>{if(e.target.closest('a'))el('method').open=true});
 const examples=[
   {unit:'例',caption:'一个体检站点，每例指一个经授权、完成约定跟进的事件。',values:[24000,300,400,60,32,9000]},

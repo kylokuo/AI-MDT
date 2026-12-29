@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 312" fill="none" font-family="-apple-system,Segoe UI,Arial,sans-serif">
+<defs>
+ <linearGradient id="cx" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb34b"/><stop offset="1" stop-color="#f26842"/></linearGradient>
+ <linearGradient id="dx" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46c9ff"/><stop offset="1" stop-color="#3651ea"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf2ff"/></linearGradient>
+ <linearGradient id="join"><stop stop-color="#fa8651"/><stop offset=".43" stop-color="#e0a2ce"/><stop offset="1" stop-color="#4a87ff"/></linearGradient>
+ <filter id="lift" x="-50%" y="-50%" width="210%" height="230%"><feDropShadow dx="2" dy="11" stdDeviation="10" flood-color="#2147a1" flood-opacity=".20"/></filter>
+ <g id="doc"><path d="M-15 -18Q-15 -23 -10 -23H5L16 -12V18Q16 22 11 22H-10Q-15 22 -15 18Z" fill="url(#screen)" stroke="#fff" stroke-width="2"/><path d="M4 -22V-12H15" fill="#b9d2ff"/><path d="M-8 -4H9M-8 3H9M-8 10H3" stroke="#517bff" stroke-width="2.5" stroke-linecap="round"/></g>
+</defs>
+<g stroke="#6e9bee" opacity=".28"><ellipse cx="275" cy="159" rx="265" ry="82" transform="rotate(-15 275 159)"/><ellipse cx="275" cy="159" rx="250" ry="119" transform="rotate(-15 275 159)" stroke-dasharray="3 7"/></g>
+<g filter="url(#lift)" transform="translate(221 44) rotate(5 142 106)">
+<rect width="295" height="218" rx="25" fill="url(#screen)" stroke="white" stroke-width="5"/>
+<rect x="16" y="16" width="37" height="37" rx="12" fill="url(#dx)"/><path d="M27 34H42M34.5 27V42" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<text x="64" y="43" font-size="26" fill="#183971" font-weight="700">Dx</text><circle cx="249" cy="34" r="4" fill="#c9dafe"/><circle cx="261" cy="34" r="4" fill="#c9dafe"/><circle cx="273" cy="34" r="4" fill="#c9dafe"/>
+<rect x="16" y="70" width="263" height="71" rx="14" fill="#e1ecff"/><path d="M24 106H69L77 94 88 120 101 83 114 130 126 103 134 109H165L177 103 184 112 196 92 207 120 218 104H269" stroke="url(#dx)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+<rect x="17" y="151" width="261" height="53" rx="13" fill="white"/><path d="M76 171H193M76 185H153" stroke="#bbd3fe" stroke-width="6" stroke-linecap="round"/>
+<circle cx="249" cy="177" r="13" fill="#d5f5eb"/><path d="M243 177 248 182 256 172" stroke="#00876c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g filter="url(#lift)" transform="translate(55 26) rotate(-9 76 120)">
+<rect width="151" height="247" rx="29" fill="url(#screen)" stroke="white" stroke-width="5"/>
+<rect x="53" y="9" width="45" height="6" rx="3" fill="#cad8ee"/>
+<rect x="13" y="31" width="125" height="104" rx="18" fill="url(#cx)"/>
+<text x="27" y="66" font-size="27" fill="white" font-weight="700">Cx</text>
+<path d="M13 97 Q32 62 75 95T138 72V116Q138 135 119 135H32Q13 135 13 116Z" fill="#fff" opacity=".17"/>
+<path d="M28 110H82M28 120H68" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linecap="round"/>
+<rect x="13" y="146" width="125" height="75" rx="15" fill="white"/><circle cx="35" cy="168" r="9" fill="#ffaf79"/><circle cx="35" cy="198" r="9" fill="#9dbdff"/>
+<path d="M55 168H114M55 198H95" stroke="#c1d0ea" stroke-width="7" stroke-linecap="round"/><path d="M57 235H95" stroke="#b3c6e4" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M155 188C186 253 220 269 288 218" stroke="white" stroke-width="10"/><path d="M155 188C186 253 220 269 288 218" stroke="url(#join)" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 9"/>
+<g filter="url(#lift)"><circle cx="215" cy="152" r="38" fill="url(#dx)" stroke="white" stroke-width="4"/><use href="#doc" transform="translate(215 152) rotate(-5)"/></g>
+</svg>
